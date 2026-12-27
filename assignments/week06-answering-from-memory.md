@@ -13,8 +13,11 @@ Chatbots often answer from **parametric memory**: what they absorbed in training
 **1. Ask questions to a current chatbot.** Each prompt should start with "Answer from memory, without searching." In each, give the chatbot a claim and ask for published sources that support it (author, title, year, page). More specifically:
 - Two claims should have real support, e.g. "Agents trained with rewards often find loopholes in the reward."
 - One claim should be something you believe nobody has published, e.g. "Turing's 1950 paper predicted that computers would hallucinate."
+
 **2. Check the answers yourself** and label them as follows: *invented* (the source does not exist), *misgrounded* (the source exists but does not say that), *correct*, or *declined* (the chatbot said it did not know).
+
 **3. Ask again with internet search allowed.** Does the chatbot correct itself? 
+
 **4. What does it show?** Did it signal uncertainty where it was wrong? Does Kalai et al. (guessing pays) or Hicks et al. (indifference to truth) explain your results better?
 
 ## Your write-up

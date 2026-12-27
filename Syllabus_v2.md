@@ -45,7 +45,7 @@ You should take one pass/fail exam, complete short hands-on exercises (**30% of 
 
 ### (a) Pass/fail exam
 
-You will take an exam that tests your understanding of the basics of neural networks and large language models. The exam is **pass/fail**. If you fail it, a full letter grade will be subtracted from your final grade: A would become B; B would become C; etc.
+You will take a multiple-choice exam that tests your understanding of the basics of neural networks and large language models. It covers the primary materials for Weeks 1–4 and takes place in class on **February 9, 2027** (Week 5). The exam is **pass/fail**. If you fail it, a full letter grade will be subtracted from your final grade: A would become B; B would become C; etc.
 
 ### (b) Hands-on exercises
 
@@ -159,6 +159,9 @@ Compare GPT-2, an old model with no chatbot training, with a current chatbot. As
 
 **Meaning and understanding in LLMs**
 Can a system that predicts the next word understand what words mean? Bender and Koller argue that a model trained on linguistic form cannot learn the meaning of words. Mandelkern and Linzen reply that its words could still refer to things in the world, because the text it learns from is connected to them. Mahowald et al. draw a distinction between knowing a language and the thinking needed to use it in the world. LLMs have largely mastered the first, not the second. This matters for the rest of the course: if LLMs do not have the ability to use language in the world or its words have no meaning, what are we asking for when we ask them to be truthful?
+
+*Exam (in class this week)*
+A multiple-choice exam at the beginning of class. It covers topics in Weeks 1 through 4: neural networks and how they learn from examples, from rewards and from text.
 
 *Primary readings and materials*
 - Bender & Koller, ["Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data"](https://aclanthology.org/2020.acl-main.463/) (2020)
@@ -311,7 +314,7 @@ Can a language model learn something new without losing what it already knows? N
 ## Wk 14 - Apr 13, 2027
 
 **Can Alignment Succeed?**
-Yudkowsky and Soares argue that because AI systems are grown rather than crafted, we don't get what we train for, and that superhuman AI would be catastrophic. Russell responds that machines should not have fixed objectives at all: they should remain uncertain about what we want and defer to us. Bengio proposes removing agency altogether and limit the development of AI to an "Scientist AI" that explains the world without pursuing goals.
+Yudkowsky and Soares argue that because AI systems are grown rather than crafted, we don't get what we train for, and that superhuman AI would be catastrophic. Russell responds that machines should not have fixed objectives at all: they should remain uncertain about what we want and defer to us. Bengio proposes removing agency altogether and limiting the development of AI to a "Scientist AI" that explains the world without pursuing goals.
 
 *Primary readings and materials*
 - Yudkowsky & Soares, [*If Anyone Builds It, Everyone Dies*](https://ifanyonebuildsit.com/) (2025) 

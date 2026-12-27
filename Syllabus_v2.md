@@ -18,7 +18,7 @@ office hours: After class or by appointment
 
 ## Course Description
 
-Chatbots powered by large language models (LLMs) can now answer questions, give advice, and act on our behalf. They can do that because they have been trained on vast amounts of human written text, on topics from everyday facts to mathematics and science. They have also been taught something about truth and other human values, in an attempt to *align* these models to those values. This seminar examines how AI alignment is carried out and whether it can succeed at all. We will ask: How are truth and other values taught to these models? Can we know whether a model will actually act in accordance with them? Who decides which values a model should have? If alignment fails, what are the risks, and how might we avoid them?
+Chatbots powered by large language models (LLMs) can now answer questions, give advice, and act on our behalf. They can do that because they have been trained on vast amounts of human written text, on topics from everyday facts to mathematics and science. To ensure these systems are helpful to humans and behave safely, developers also attempt to align them with truth and other human values. This seminar examines how AI alignment is carried out and whether it can succeed at all.  Drawing on scholarly debates in philosophy and computer science, along with case studies, we will explore four central questions: How are truth and other values taught to these models? Can we know whether a model will actually act in accordance with them? Who decides which values a model should have? If alignment fails, what are the risks, and how might we avoid them?
 ##  Objectives
 
 This course is meant for advanced undergraduates and graduate students. You will become familiar with current debates in philosophy and computer science on AI alignment to human values. By the end of the seminar, you will be able to:
@@ -41,29 +41,27 @@ Please attend class regularly and participate (**10% of your grade**). This is a
 
 ## Written assignments
 
-You should complete short hands-on exercises (**30% of your grade**), take one pass/fail exam, and write three graded essays or engage in a research project (**60% of your grade**).
+You should take one pass/fail exam, complete short hands-on exercises (**30% of your grade**), and write two essays or engage in a research project (**60% of your grade**).
 
-### (a) Pass/Fail Exam
+### (a) Pass/fail exam
 
 You will take an exam that tests your understanding of the basics of neural networks and large language models. The exam is **pass/fail**. If you fail it, a full letter grade will be subtracted from your final grade: A would become B; B would become C; etc.
 
-### (b) Hands-on Exercises
+### (b) Hands-on exercises
 
-There will be a few hands-on exercises tied to the readings. They are meant to get you to engage closely with some of the readings before we discuss them in class. The exercise will vary from week to week, for example, testing one of the reading's claims on a current AI model, or rerunning an experiment that a paper documents and tracking the results. **Each exercise is linked in the schedule below, in the week it is due.**
-
-Submit your work through Canvas **before the beginning of class** on the day it is due. 
+There will be a few hands-on exercises tied to the readings. They are meant to get you to engage closely with some of the readings before we discuss them in class. The exercise will vary from week to week, e.g., testing one of the reading's claims on a current AI model, or rerunning an experiment that a paper documents and tracking the results.  Submit your work through Canvas **before the beginning of class** on the day it is due. 
 
 ### (c)  Two essays - option 1
 
-There will be two essay assignments for this course, **5-7 pages each** and each worth **30% of your grade**.
+There will be two essay assignments for this course, **5-6 pages each** and each worth **30% of your grade**.
 
-**I**. After doing independent research, identify a case study of AI seriously misbehaving. The first part of your essay (1-2 pages) should describe informally what happened, as accurately and precisely as possible.  **The case study cannot be one we already discussed extensively in class unless you are going to add substantive new information**. The second part of your essay (3-4 pages) should consider one AI alignment strategies, briefly explain how it works, and then assess whether it could have avoided the problem, and if not, why not. Please draw from the readings and demonstrate thoughtful engagement with them.
+**I**. After doing independent research, identify a case study of AI seriously misbehaving. The first part of your essay (2 pages) should describe informally what happened, as accurately and precisely as possible.  **The case study cannot be one we already discussed extensively in class unless you are going to add substantive new information**. The second part of your essay (3-4 pages) should focus on one AI alignment strategy, explain how it works, and then assess whether it could have avoided the problem, and if not, why not. Please draw from the readings and demonstrate a thoughtful engagement with them.
 
-**II**. Write a **philosophical argumentative essay** that examines the topic “AI Alignment: Opportunities and Challenges”. In examining this topic, you should draw from the course readings though I do not expect you to cover all of them. You may (but need not) build on the case study you discussed in your earlier essay. Your essay can be primarily negative, e.g., you argue that the challenges are insurmountable. Your essay can also be more positive, e.g., you describe the challenges and propose ways to address them.
+**II**. Write a **philosophical argumentative essay** on the topic “AI Alignment: Opportunities and Challenges”. In examining this topic, you should draw from the course readings though I do not expect you to cover all of them. You may (but need not) build on the case study you discussed in your earlier essay. Your essay can be primarily negative, e.g., you argue that the challenges are insurmountable. Your essay can also be more positive, e.g., you describe the challenges and propose ways to address them.
 
 ### (d) Research project - option 2
 
-If you are a grad student or advanced undergrad with research experience, you may combine the shorter essays into one **15 page** research paper or artifact, worth **60% of your grade**. The research paper or artifact should engage closely with a subset of the course materials including the additional ones. It is neither necessary nor recommended that you use materials outside those already included in the course materials.
+If you are a grad student or advanced undergrad with research experience, you may combine the shorter essays into one **15-20 page** research paper or project (say, a small experiment), worth **60% of your grade**. The research paper or project should engage closely with a subset of the course materials including the additional ones. It is neither necessary nor recommended that you use materials outside those already included in the course materials.
 
 _Please come talk to me before you start working on the research paper or project._
 # Schedule
@@ -73,11 +71,11 @@ _Please come talk to me before you start working on the research paper or projec
 ## Wk 1 - Jan 12, 2027
 
 **Introduction**
-What does it mean to align AI to human values? Can we teach AI systems to follow epistemic and moral norms, such as being truthful and avoiding harm to others? A recurrent question in the course is whether models genuinely obey norms (the "internal point of view" using HLA Hart's terminology), or only mimic the right behavior (the "external point of view"). To understand how AI works, we will start by discussing simple examples of neural networks such as the perceptron. 
+What does it mean to align AI to human values? Can we teach AI to follow epistemic and moral norms, such as being truthful and avoiding harm to others? A recurrent question in the course is whether models genuinely obey norms (the "internal point of view" using HLA Hart's terminology), or only mimic the right behavior (the "external point of view"). To understand how AI works, we will start by discussing simple examples of neural networks such as the perceptron. 
 
 *Primary readings and materials*
 - IBM, [What is AI Alignment?](https://www.ibm.com/think/topics/ai-alignment) (2026)
-- Hart, *The Concept of Law* (1961), selected passages on the internal and external points of view (pages TBD)
+- Hart, *The Concept of Law* (1961), selected passages 
 - Mitchell, *Artificial Intelligence: A Guide for Thinking Humans* (2019)
 	- Ch. 1 (perceptrons: learning by adjusting weights, and the perceptron's limits) 
 	- Ch. 2 (multilayer networks and backpropagation)

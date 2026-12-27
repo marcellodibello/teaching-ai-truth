@@ -122,6 +122,8 @@ def timeline_notes(title, body):
         notes.append(("off", "No class"))
     if re.search(r"^\*Exercise[^*]*\*\s*$", body, flags=re.M | re.I):
         notes.append(("ex", "Exercise due"))
+    if re.search(r"^\*Exam\b[^*]*\*\s*$", body, flags=re.M | re.I):
+        notes.append(("due", "Exam"))
     for day, what in DUE_LINE.findall(body):
         what = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", what).replace("*", "").rstrip(".")
         notes.append(("due", f"{what} due" + (f" {day}" if day else "")))

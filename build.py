@@ -22,11 +22,12 @@ How the Markdown becomes the page
   **Week title**           the first bold line under it is the week's title
   ## Anything else         an ordinary sub-heading
 A section that contains weeks starts with an "at a glance" list of them,
-and each week ends with links to the previous and next week. A sidebar follows
-the reader down the schedule with every week, its date and what is due.
+and each week ends with links to the previous and next week. A sidebar stays
+beside the page with every week, its date, what is due, and a line for today.
   Due: First essay         inside a week: a deadline, shown in the week and in the
   Due Feb 19: First essay  sidebar (add a day if it is not the day of class)
 """
+import datetime
 import hashlib
 import html
 import re
@@ -116,18 +117,36 @@ DUE_LINE = re.compile(r"^\**Due(?:\s+([^:*]+?))?\s*:\**\s*(.+?)\s*$", re.M)
 
 
 def timeline_notes(title, body):
-    """Short notes shown under a week in the schedule sidebar."""
+    """Short notes shown under a week in the schedule sidebar: (style, text, target).
+    The target is the spot within the week that a click goes to ("" = not a link)."""
     notes = []
     if re.search(r"no class", title, re.I):
-        notes.append(("off", "No class"))
+        notes.append(("off", "No class", ""))
     if re.search(r"^\*Exercise[^*]*\*\s*$", body, flags=re.M | re.I):
-        notes.append(("ex", "Exercise due"))
+        notes.append(("ex", "Exercise due", "exercise"))
     if re.search(r"^\*Exam\b[^*]*\*\s*$", body, flags=re.M | re.I):
-        notes.append(("due", "Exam"))
+        notes.append(("due", "Exam", "exam"))
     for day, what in DUE_LINE.findall(body):
         what = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", what).replace("*", "").rstrip(".")
-        notes.append(("due", f"{what} due" + (f" {day}" if day else "")))
+        notes.append(("due", f"{what} due" + (f" {day}" if day else ""), "due"))
     return notes
+
+
+def iso_date(d):
+    """"Feb 9, 2027" -> "2027-02-09", for the "Today" marker ("" if it is not a full date)."""
+    for fmt in ("%b %d, %Y", "%B %d, %Y"):
+        try:
+            return datetime.datetime.strptime(d.strip(), fmt).date().isoformat()
+        except ValueError:
+            pass
+    return ""
+
+
+def add_targets(h, week_id):
+    """Name the exercise, exam and deadline of a week, so that the sidebar can link to them."""
+    h = re.sub(r"<h4>(?=Exercise)", f'<h4 id="{week_id}-exercise">', h, count=1)
+    h = re.sub(r"<h4>(?=Exam\b)", f'<h4 id="{week_id}-exam">', h, count=1)
+    return h.replace('<p class="due">', f'<p class="due" id="{week_id}-due">', 1)
 
 
 def week_body(body):
@@ -151,7 +170,7 @@ def build_section(name, body, used):
     sid = slug(name, used)
     parts = split_on(body, 2)
     intro = md(parts[0][1])
-    weeks, blocks = [], []
+    weeks, blocks, sidebar = [], [], ""
     for head, text in parts[1:]:
         u = UNIT_RE.match(head)
         w = WEEK_RE.match(head)
@@ -162,6 +181,7 @@ def build_section(name, body, used):
             wk = {"label": label_text(w.group(1).strip()), "date": w.group(2).strip(),
                   "title": title, "html": h, "id": slug(w.group(1), used),
                   "notes": timeline_notes(title, text)}
+            wk["html"] = add_targets(h, wk["id"])
             m = re.search(r"\d+", wk["label"])
             wk["num"] = m.group(0) if m else "–"
             weeks.append(wk)
@@ -194,16 +214,22 @@ def build_section(name, body, used):
             g.append(f'<div class="glance-group">{head}<ul>{items}</ul></div>')
         out.append(f'<nav class="glance" aria-label="Weeks at a glance">{"".join(g)}</nav>')
 
-        # sidebar that follows you down the schedule: every week, its date and what is due
+        # sidebar beside the whole page: every week, its date and what is due
+        # (the script in template.html adds the "Today" line, using data-date)
         rows = "".join(
-            f'<li><a href="#{w["id"]}" title="{html.escape(w["title"])}">'
+            f'<li data-date="{iso_date(w["date"])}"><a class="wk-link" href="#{w["id"]}" title="{html.escape(w["title"])}">'
             f'<span class="w">{html.escape(w["label"])}</span><span class="d">{html.escape(short_date(w["date"]))}</span>'
-            + "".join(f'<small class="{kind}">{html.escape(note)}</small>' for kind, note in w["notes"])
-            + "</a></li>"
+            + "</a>"
+            + "".join(
+                f'<a class="note {kind}" href="#{w["id"]}-{target}">{html.escape(note)}</a>' if target
+                else f'<span class="note {kind}">{html.escape(note)}</span>'
+                for kind, note, target in w["notes"])
+            + "</li>"
             for w in weeks)
-        out.append('<div class="weeks"><aside class="side"><nav id="timeline" aria-label="Weeks and deadlines">'
+        sidebar = ('<aside class="side"><nav id="timeline" aria-label="Weeks and deadlines">'
                    f'<ul>{rows}</ul></nav></aside>'
                    '<button class="side-btn" id="side-btn" aria-expanded="false" aria-controls="timeline">Weeks</button>')
+        out.append('<div class="weeks">')
 
     for i, b in enumerate(blocks):
         if b[0] == "unit":
@@ -235,7 +261,7 @@ def build_section(name, body, used):
                 f'<div class="body"><h3 class="wk-title">{html.escape(w["title"])}</h3>{w["html"]}{pn}</div>'
                 "</article>")
     out.append("</div></section>" if weeks else "</section>")
-    return sid, "".join(out)
+    return sid, "".join(out), sidebar
 
 
 # course details shown under the title, with a small icon each
@@ -295,7 +321,7 @@ def main():
     chunks = split_on(text, 1)
     used = set()
     title, subtitle = "Syllabus", ""
-    sections, nav = [], []
+    sections, nav, sidebars = [], [], []
     first = True
     for head, body in chunks:
         if head is None:
@@ -303,8 +329,9 @@ def main():
         if first:
             title, subtitle, first = head, md(body), False
             continue
-        sid, h = build_section(head, body, used)
+        sid, h, sidebar = build_section(head, body, used)
         sections.append(h)
+        sidebars.append(sidebar)
         nav.append(f'<a href="#{sid}">{html.escape(head)}</a>')
 
     page = (HERE / "template.html").read_text(encoding="utf-8")
@@ -321,6 +348,7 @@ def main():
                 .replace("{{info}}", page_info)
                 .replace("{{subtitle}}", subtitle)
                 .replace("{{nav}}", "".join(nav))
+                .replace("{{sidebar}}", "".join(sidebars))
                 .replace("{{content}}", "".join(sections)))
     emblem = HERE / "emblem.svg"   # the small logo in the top bar; delete the file to show none
     page = page.replace("{{emblem}}", emblem.read_text(encoding="utf-8") if emblem.exists() else "")

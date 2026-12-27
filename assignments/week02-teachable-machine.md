@@ -2,7 +2,7 @@
 week: Wk 2
 ---
 
-# Week 2 - Train It and Fool It
+# Week 2 Exercise: Train and Fool
 
 Due before class in Week 2. About two pages.
 

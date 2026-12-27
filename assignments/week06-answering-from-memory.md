@@ -7,7 +7,7 @@ week: Wk 6
 Due before class in Week 6. 
 
 ## Background
-Chatbots often answer from **parametric memory**: what they absorbed in training and stored in their weights (Magesh et al. call this "closed-book" answering, §3.1). Here you test what happens when they do.
+Chatbots often answer from **parametric memory**: what they absorbed in training and stored in their weights (Magesh et al. call this "closed-book" answering, §3.1). Here you test what happens when they do. Do they hallucinate? If so, in what ways and in what circumstances? 
 
 ## What to do
 **1. Ask questions to a current chatbot.** Each prompt should start with "Answer from memory, without searching." In each, give the chatbot a claim and ask for published sources that support it (author, title, year, page). More specifically:

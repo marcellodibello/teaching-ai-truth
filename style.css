@@ -96,15 +96,17 @@ main { max-width: 1000px; margin: 0 auto; padding: 72px 36px 140px; }
 .unit { margin: 64px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .unit span { font-family: var(--head); font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
 .unit small { font-size: 12px; color: var(--grey); font-weight: 550; white-space: nowrap; }
-.wk { display: grid; grid-template-columns: 130px 1fr; gap: 0 32px; padding: 30px 0 4px; }
+.wk { padding: 30px 0 4px; }
 .wk + .wk { border-top: 1px solid var(--rule); }
-.wk .meta { padding-top: 6px; font-size: 13px; line-height: 1.4; color: var(--grey); font-weight: 550; }
-.wk .meta .lab { display: block; color: var(--accent); font-weight: 700; }
+.wk .meta { display: flex; gap: 14px; padding-bottom: 6px; font-size: 13px; line-height: 1.4; color: var(--grey); font-weight: 550; }
+.wk .meta .lab { color: var(--accent); font-weight: 700; }
 .wk-title { margin: 0 0 14px; font-family: var(--head); font-weight: 700; letter-spacing: -.015em; line-height: 1.12; font-size: 27px; }
 .wk .body > p { margin: 0 0 14px; color: var(--text); font-family: var(--serif); font-size: 17px; line-height: 1.7; }
 .wk .body h4 { margin: 24px 0 6px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; font-weight: 650; color: var(--grey); }
 /* text under a label (the exercises) matches the reading lists */
 .wk .body > h4 ~ p { font-size: 15.5px; line-height: 1.6; margin-bottom: 8px; }
+/* readings, exercises and other materials sit a step in from the description */
+.wk .body > h4, .wk .body > h4 ~ ul, .wk .body > h4 ~ p { margin-left: 48px; }
 /* reading lists: light bullets; chapters under a book are indented with a dash */
 .wk .body ul { list-style: disc; margin: 0 0 8px; padding: 0 0 0 20px; }
 .wk .body li { padding: 4px 0 4px 2px; font-family: var(--serif); font-size: 15.5px; line-height: 1.5; }
@@ -187,9 +189,8 @@ main a { overflow-wrap: anywhere; } /* long web addresses wrap on phones */
   .sec-title { font-size: 28px; }
   .glance { columns: 1; }
   .unit { margin-top: 48px; }
-  .wk { grid-template-columns: 1fr; }
-  .wk .meta { display: flex; gap: 10px; padding: 0 0 6px; }
-  .wk .meta .lab { display: inline; }
+  .wk .meta { gap: 10px; }
+  .wk .body > h4, .wk .body > h4 ~ ul, .wk .body > h4 ~ p { margin-left: 0; }
   .wk-title { font-size: 23px; }
   .wk .body > p { font-size: 16px; }
   .wk .body li, .wk .body > h4 ~ p { font-size: 15px; }

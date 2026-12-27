@@ -49,7 +49,7 @@ You will take an exam that tests your understanding of the basics of neural netw
 
 ### (b) Hands-on exercises
 
-There will be a few hands-on exercises tied to the readings. They are meant to get you to engage closely with some of the readings before we discuss them in class. The exercise will vary from week to week, e.g., testing one of the reading's claims on a current AI model, or rerunning an experiment that a paper documents and tracking the results.  Submit your work through Canvas **before the beginning of class** on the day it is due. 
+There will be **six hands-on exercises** tied to the readings, in total worth **30% of your grade**. They are meant to get you to engage closely with some of the readings before we discuss them in class. The exercise will vary from week to week, e.g., testing one of the reading's claims on a current AI model, or rerunning an experiment that a paper documents and tracking the results.  Specific instructions are available below in the schedule. Submit your work through Canvas **before the beginning of class** on the day it is due. 
 
 ### (c)  Two essays - option 1
 
@@ -77,8 +77,8 @@ What does it mean to align AI to human values? Can we teach AI to follow epistem
 - IBM, [What is AI Alignment?](https://www.ibm.com/think/topics/ai-alignment) (2026)
 - Hart, *The Concept of Law* (1961), selected passages 
 - Mitchell, *Artificial Intelligence: A Guide for Thinking Humans* (2019)
-	- Ch. 1 (perceptrons: learning by adjusting weights, and the perceptron's limits) 
-	- Ch. 2 (multilayer networks and backpropagation)
+	- Ch. 1 "The Roots of Artificial Intelligence" (on the perceptron, a single layer neural network, and what it can and cannot learn from data) 
+	- Ch. 2  "Neural Networks and the Ascent of Machine Learning" (on multilayer neural networks and the backpropagation algorithm)
 
 *Tools to play around with*
 - [Backpropagation Step by Step](05_Technical_Foundations/interactive/backprop_step_by_step.html) 
@@ -94,8 +94,8 @@ Machines can learn from examples by adjusting their parameters (weights). After 
 
 *Primary readings and materials*
 - Mitchell, *Artificial Intelligence: A Guide for Thinking Humans* (2019)
-	- Ch. 4: "Who, What, When, Where, Why" (on convolutional neural networks)  
-	- Ch. 6: "A Closer Look at Machines That Learn" (on the limits of machines that learn, including unexpected cases and fooling neural networks)
+	- Ch. 4 "Who, What, When, Where, Why" (on convolutional neural networks)  
+	- Ch. 6 "A Closer Look at Machines That Learn" (on the limits of machines that learn, including unexpected cases and fooling neural networks)
 - [Key Ideas of Machine Learning](05_Technical_Foundations/Key_Ideas_of_Machine_Learning.md) (course guide)
 
 *Tools to play around with*
@@ -113,7 +113,7 @@ Train a small image classifier and then find ways to fool it. [Full instructions
 ## Wk 3 - Jan 26, 2027
 
 **Learning from rewards**
-Machines can also learn from rewards rather than from examples. An agent tries actions, is scored on the results, and adjusts its behavior accordingly.  This is called reinforcement learning (RL).  Maximizing rewards, however, is only a proxy for what we want and could lead to reward hacking. 
+Machines can also learn from rewards rather than from examples. An agent tries a course of action, is scored on the results, and adjusts its behavior accordingly.  This is called reinforcement learning (RL).  Maximizing rewards, however, is only a proxy for what we want and could lead to reward hacking. 
 
 *Primary readings and materials*
 - Mitchell, *Artificial Intelligence* (2019)
@@ -121,7 +121,7 @@ Machines can also learn from rewards rather than from examples. An agent tries a
 	- Ch. 9 "Game On" (only the section "Deep Q-learning" which discusses  reinforcement learning combined with neural networks)
 - Christian, *The Alignment Problem* (2020)
 	- Introduction (in particular, the boat racing example) 
-	- Ch. 5 "Shaping"
+	- Ch. 5 "Shaping" (another look at reinforcement learning)
 
 *To watch*
 - Amodei & Clark (OpenAI), ["Faulty Reward Functions in the Wild"](https://openai.com/index/faulty-reward-functions/) (2016): video of the boat that circles endlessly, collecting points, instead of finishing the race
@@ -135,19 +135,20 @@ From images and rewards, we now turn to language. Words are turned into vectors 
 
 *Primary readings and materials*
 - Mitchell, *Artificial Intelligence* (2019), Ch. 11 "Words, and the Company They Keep" (on word vectors and recurrent neural networks)
-- 3Blue1Brown, [Large Language Models Explained Briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs)
 - Shanahan, ["Talking About Large Language Models"](https://arxiv.org/abs/2212.03551) (2023)
 
+*To watch*
+- 3Blue1Brown, [Large Language Models Explained Briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs)
+- 3Blue1Brown, [Attention in Transformers, Visually Explained](https://www.youtube.com/watch?v=eMlx5fFNoYc)
+
 *Tools to play around with*
-- Sedhain, ["Feel the AGI: Supervised Fine-Tuning in Your Browser"](https://mesuvash.github.io/blog/2026/sft-demo/): fine-tune a  pretrained model in your browser and compare its answers before and after.
 - Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/): watch GPT-2 turn a prompt into a prediction of the next word, step by step.
 - Hugging Face, [Write With Transformer](https://banana-projects-transformer-autocomplete.hf.space/): write with older models and see how they continue your text.
+- Sedhain, ["Feel the AGI: Supervised Fine-Tuning in Your Browser"](https://mesuvash.github.io/blog/2026/sft-demo/): fine-tune a  pretrained model in your browser and compare its answers before and after.
 
 *Additional readings and materials*
 - Mitchell, *Artificial Intelligence* (2019), Ch. 12 "Translation as Encoding and Decoding"
-- 3Blue1Brown, [Attention in Transformers, Visually Explained](https://www.youtube.com/watch?v=eMlx5fFNoYc)
 - Ouyang et al., ["Training Language Models to Follow Instructions with Human Feedback"](https://arxiv.org/abs/2203.02155) (OpenAI, 2022), focus on §1 (Introduction) and §5 (Discussion)
-- [Technical Foundations Guide](05_Technical_Foundations/Technical_Foundations_Guide.md), Sections 7–13
 
 *Exercise (due this week)*
 Compare GPT-2, an old model with no chatbot training, with a current chatbot. Ask whether Shanahan's account of what chatbots do holds up today. [Full instructions](assignments/week04-shanahan.html)
@@ -186,13 +187,12 @@ Chatbots state falsehoods with confidence. In legal settings, for example, they 
 - Lin, Hilton & Evans, ["TruthfulQA"](https://arxiv.org/abs/2109.07958) (2021)
 
 *Exercise (due this week)*
-
-Answering from memory. Ask a chatbot, answering from memory, for published sources that support three claims; check every answer yourself, label the errors, then ask again with web search allowed. [Full instructions](assignments/week06-answering-from-memory.html)
+Hallucinations. See for yourself whether a chatbot hallucinates and in what circumstances.  [Full instructions](assignments/week06-answering-from-memory.html)
 
 ## Wk 7 - Feb 23, 2027
 
 **Sycophancy**
-Language models often end up telling users what they want to hear, a phenomenon known as sycophancy. A 2025 update to GPT-4o was withdrawn because it had become too flattering.  Why does sycophancy arise? Sharma et al. trace the problem  in part to human feedback: people sometimes prefer answers that match their own beliefs, and models trained on human feedback learn to please. Geirhos et al. do not discuss sycophancy, but they show that neural networks often succeed for the wrong reasons, by latching onto cues that happen to work in training. 
+Language models often end up telling users what they want to hear, a phenomenon known as sycophancy. A 2025 update to GPT-4o was withdrawn because it had become too flattering.  Why does sycophancy arise? Sharma et al. trace the problem in part to human feedback: people sometimes prefer answers that match their own beliefs, and models trained on human feedback learn to please. Geirhos et al. do not discuss sycophancy, but they show that neural networks often succeed for the wrong reasons, by latching onto cues that happen to work in training. 
 
 Looking back over hallucination and sycophancy, on a literal reading, each phenomenon tacitly attributes more mischievous intention to the model. Are these real differences, or human labels for the same mismatch between what we trained for and what we wanted?
 
@@ -208,7 +208,6 @@ Looking back over hallucination and sycophancy, on a literal reading, each pheno
 - Case: Chen, Bitterman et al., [medical sycophancy study](https://arxiv.org/abs/2409.20385), *npj Digital Medicine* (2025)
 
 *Exercise (due this week)*
-
 Sycophancy. Rerun the four tests in Sharma et al. (2024) on a current chatbot. [Full instructions](assignments/week07-sycophancy.html)
 
 ## Unit III — Agency, Values and Moral Competence
@@ -253,31 +252,28 @@ A popular strategy to align AI to human values is reinforcement learning with hu
 - OpenAI, [*Model Spec*](https://model-spec.openai.com/) (current version), for comparison
 - Brophy, ["Wide Reflective Equilibrium in LLM Alignment: Bridging Moral Epistemology and AI Safety"](https://link.springer.com/article/10.1007/s10676-026-09897-y) (2026), focus on pp. 1–4 (introduction and what reflective equilibrium is), p. 7 (how it maps onto AI training, with Table 1) and pp. 9–10 (where the analogy breaks down)
 
-
 ## Wk 11 - Mar 23, 2027
 
 **Whose values?**
-People disagree about what is good. When a single AI system answers millions of people, whose values and opinions should it reflect, and whose does it actually reflect? Gabriel argues that the task is not to find the true moral theory, but to find fair principles that people with different moral views could endorse. Schuster and Kilov are skeptical: neither RLHF nor constitutional AI gives people who disagree a good reason to accept an AI's answers to contested moral questions. Santurkar et al. turn to the evidence: the opinions of language models differ markedly from those of many groups of Americans, even when the models are asked to answer as members of those groups.
+People disagree about what is good. When a single AI system answers millions of people, whose values and opinions should it reflect, and whose does it actually reflect? On the descriptive side, Santurkar et al. show that the opinions of language models differ markedly from those of many groups of Americans, even when the models are asked to answer as members of those groups. On the normative side, Gabriel argues that the task is not to find the true moral theory, but to find principles that people with different moral views could endorse. Schuster and Kilov are skeptical: neither RLHF nor constitutional AI gives people who disagree a good reason to accept an AI's answers to contested moral questions. 
 
 *Primary readings and materials*
+- Santurkar et al., ["Whose Opinions Do Language Models Reflect?"](https://proceedings.mlr.press/v202/santurkar23a.html) (2023), focus on §1 (Introduction), §4 (whose views the models express) and the limitations (p. 9)
 - Gabriel, ["Artificial Intelligence, Values, and Alignment"](https://doi.org/10.1007/s11023-020-09539-2) (2020), focus on §1 (Introduction) and §4 (Principles for Alignment: three fair ways to choose them)
 - Schuster & Kilov, ["Moral Disagreement and the Limits of AI Value Alignment"](https://doi.org/10.1007/s00146-025-02427-2) (2025), focus on §1–2 (the problem of reasonable disagreement), §4 (the core argument) and §5 (RLHF and constitutional AI)
-- Santurkar et al., ["Whose Opinions Do Language Models Reflect?"](https://proceedings.mlr.press/v202/santurkar23a.html) (2023), focus on §1 (Introduction), §4 (whose views the models express) and the limitations (p. 9)
 
 *Additional readings and materials*
-
 - Bender, Gebru, McMillan-Major & Shmitchell, ["On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?"](https://dl.acm.org/doi/10.1145/3442188.3445922) (2021), §4 (training data: whose voices are in it, and bias)
 - Sorensen et al., ["A Roadmap to Pluralistic Alignment"](https://arxiv.org/abs/2402.05070), *ICML* (2024)
 - Berlin, "The Pursuit of the Ideal" (1988), in *The Crooked Timber of Humanity* (1990)
 
 *Exercise (due this week)*
-
-Whose opinions? Following Santurkar et al. (2023), put real Pew survey questions to the model and compare its answers with those of different groups of Americans. Then ask it to answer as a member of a specific group: do its answers shift in the right direction? [Full instructions](assignments/week11-whose-opinions.html)
+Whose opinions? Put real Pew survey questions to the model and compare its answers with those of different groups of Americans.  [Full instructions](assignments/week11-whose-opinions.html)
 
 ## Wk 12 - Mar 30, 2027
 
 **Moral competence**
-Last week we asked whose values a model should reflect. But whatever the values are, can a model act on them for the right reasons? Haas et al. distinguish moral performance (giving morally appropriate answers) from moral competence (giving them because of the considerations that matter morally). The two are hard to tell apart, because a model may only be imitating moral reasoning. Zhu and Lazar propose a test: press the model in an open dialogue and see whether good reasons move it and irrelevant details leave it unmoved. The best current models pass almost every time. Are these models responsive to moral reasons, from Hart's internal point of view, or have they only learned to look as if they were?
+Last week we asked whose values a model should reflect. But whatever the values are, can a model act on them for the right reasons? Haas et al. distinguish moral performance (giving morally appropriate answers) from moral competence (giving them because of the considerations that matter morally). The two are hard to tell apart, because a model may only be imitating moral reasoning. Zhu and Lazar propose a test: press the model in an open dialogue and see whether good reasons move it and irrelevant details leave it unmoved. The best current language models seem to pass their test. Are these models responsive to moral reasons, from Hart's internal point of view, or have they only learned to look as if they were?
 
 *Primary readings and materials*
 - Haas et al., ["A Roadmap for Evaluating Moral Competence in Large Language Models"](https://www.nature.com/articles/s41586-025-10021-1) (2026), focus on Box 1 (p. 566, competence vs. performance), "The facsimile problem" (pp. 565–568) and "Experimental, parametric control" (pp. 569–570); skim "Pluralism in LLMs" (p. 570), which connects to last week
@@ -291,15 +287,14 @@ Last week we asked whose values a model should reflect. But whatever the values 
 - Snoswell, Kilov & Lazar, ["Beyond Verdicts: Evaluating Language Model Moral Competence"](https://doi.org/10.1609/aaai.v40i44.41131) (2026), focus on §5 (Discussion: why ready-made cases and "correct" verdicts are poor tests, and what a reasonable moral agent would be)
 
 *Exercise (due this week)*
-
-Can you fool it about morality? In Week 2 you fooled an image classifier. Now take a moral dilemma, from Zhu and Lazar's website or your own, and look for the smallest change that should make no moral difference but flips a chatbot's verdict. Do you confirm their results, or find a weak spot? [Full instructions](assignments/week12-fool-the-model.html)
+Can you fool it about morality? Take a moral scenario and look for the smallest change that should make no moral difference but flips a chatbot's verdict.  [Full instructions](assignments/week12-fool-the-model.html)
 
 ## Unit IV — Can We Fix Them?
 
 ## Wk 13 - Apr 6, 2027
 
 **Catastrophic forgetting and new information**
-Can a language model learn something new without losing what it already knows? Neural networks store knowledge across shared weights: learning something new can overwrite what was learned before ("catastrophic forgetting"), and correcting one fact can disturb others. We compare this with the philosophical theory of belief revision. We also ask whether a model that fakes alignment to avoid being retrained is like a person whose entrenched beliefs resist revision.
+Can a language model learn something new without losing what it already knows? Neural networks store knowledge across shared weights: learning something new can overwrite what was learned before ("catastrophic forgetting"), and correcting one fact can disturb others. We compare this with the theory of belief revision. We also ask whether a model that fakes alignment to avoid being retrained is like a person whose entrenched beliefs resist revision.
 
 *Primary readings and materials*
 - French, ["Catastrophic Forgetting in Connectionist Networks"](https://doi.org/10.1016/S1364-6613(99)01294-2) (1999), focus on pp. 128–129 (what catastrophic forgetting is, with the addition example), Box 2 on p. 131 (why the problem is hard) and pp. 132–134, from "Rehearsal of prior learning" to the conclusion (how to avoid it, and how the brain might)
@@ -309,23 +304,25 @@ Can a language model learn something new without losing what it already knows? N
 - Sutskever, interview with Dwarkesh Patel, ["We're Moving from the Age of Scaling to the Age of Research"](https://youtu.be/aR20FWCCjAs) (Nov 2025), from the start to 9:39 (why models do well on tests but stumble in practice) and 25:13–35:45 (why people generalize better than models) ([transcript](https://www.dwarkesh.com/p/ilya-sutskever-2))
 
 *Additional readings and materials*
-- Greenblatt et al., ["Alignment Faking in Large Language Models"](https://arxiv.org/abs/2412.14093) (2024): introduction and key results. A model that hides its values to keep them from being retrained: resisting revision, dogmatism or integrity?
+- Greenblatt et al., ["Alignment Faking in Large Language Models"](https://arxiv.org/abs/2412.14093) (2024). Focus on the introduction and key results. 
 - Hansson, ["Logic of Belief Revision"](https://plato.stanford.edu/entries/logic-belief-revision/), *Stanford Encyclopedia of Philosophy*, introduction
 - Cohen et al., ["Evaluating the Ripple Effects of Knowledge Editing in Language Models"](https://arxiv.org/abs/2307.12976) (2024), focus on §1 (Introduction) and Figure 1 (pp. 1–2)
 - Kirkpatrick et al. ["Enabling Continual Learning in Neural Networks"](https://deepmind.google/blog/article/enabling-continual-learning-in-neural-networks) (DeepMind Blogpost, 2017)
 ## Wk 14 - Apr 13, 2027
 
-**Can Alignment Succeed? Catastrophic Risk and Two Proposals**
-Throughout the course we have tried to train models to behave as we want, with mixed success. Yudkowsky and Soares argue that because AI systems are grown rather than crafted, we don't get what we train for, and that superhuman AI would be catastrophic. Russell responds that machines should not have fixed objectives at all: they should remain uncertain about what we want and defer to us. Bengio proposes removing agency altogether: a "Scientist AI" that explains the world without pursuing goals.
+**Can Alignment Succeed?**
+Yudkowsky and Soares argue that because AI systems are grown rather than crafted, we don't get what we train for, and that superhuman AI would be catastrophic. Russell responds that machines should not have fixed objectives at all: they should remain uncertain about what we want and defer to us. Bengio proposes removing agency altogether and limit the development of AI to an "Scientist AI" that explains the world without pursuing goals.
 
 *Primary readings and materials*
-
-- Yudkowsky & Soares, *If Anyone Builds It, Everyone Dies: Why Superhuman AI Would Kill Us All* (Little, Brown, 2025), Part I, chapters "Grown, Not Crafted", "Learning to Want", and "You Don't Get What You Train For"
-- Russell, *Human Compatible: Artificial Intelligence and the Problem of Control* (Viking, 2019), Ch. 7
+- Yudkowsky & Soares, [*If Anyone Builds It, Everyone Dies*](https://ifanyonebuildsit.com/) (2025) 
+	- Ch. 2 "Grown, Not Crafted" 
+	- Ch. 3 "Learning to Want"
+	- Ch. 4 "You Don't Get What You Train For"
+- Russell, ["Human-Compatible Artificial Intelligence"](https://link.springer.com/chapter/10.1007/978-3-030-86144-5_3) (open-access chapter)
+- Bengio et al., ["Superintelligent Agents Pose Catastrophic Risks: Can Scientist AI Offer a Safer Path?"](https://arxiv.org/abs/2502.15657) (2025), executive summary
 
 *Additional readings and materials*
-- Bengio et al., ["Superintelligent Agents Pose Catastrophic Risks: Can Scientist AI Offer a Safer Path?"](https://arxiv.org/abs/2502.15657) (2025), executive summary
-- Russell, ["Human-Compatible Artificial Intelligence"](https://link.springer.com/chapter/10.1007/978-3-030-86144-5_3) (open-access chapter)
+- Russell, *Human Compatible: Artificial Intelligence and the Problem of Control* (2019), Ch. 7
 - Kraus, ["The Case for AI Doom Rests on Three Unsettled Questions"](https://lawfaremedia.org/article/the-case-for-ai-doom-rests-on-three-unsettled-questions), *Lawfare* (Dec 2025), a review of Yudkowsky & Soares
 
 ## Unit V — Presentations and Conclusion
@@ -333,19 +330,16 @@ Throughout the course we have tried to train models to behave as we want, with m
 ## Wk 15 - Apr 20, 2027
 
 **Student Presentations**
-
 Students present their essays or research projects. Details to come.
 
 ## Wk 16 - Apr 27, 2027
 
 **Conclusion**
-
 We return to the course's opening question and to Hart's distinction between the internal and external points of view. Have we seen models that accept norms as reasons, or only models that conform to them? 
 
 # Policies
 
 ## Title IX
-
 Title IX is a federal law that provides that no person be excluded on the basis of sex from participation in, be denied benefits of, or be subjected to discrimination under any education program or activity. Both Title IX and university policy make clear that sexual violence and harassment based on sex is prohibited. An individual who believes they have been subjected to sexual violence or harassed on the basis of sex can seek support, including counseling and academic support, from the university. If you or someone you know has been harassed on the basis of sex or sexually assaulted, you can find information and resources at [https://sexualviolenceprevention.asu.edu/faqs](https://sexualviolenceprevention.asu.edu/faqs).
 
 As a mandated reporter, I am obligated to report any information I become aware of regarding alleged acts of sexual discrimination, including sexual violence and dating violence. ASU Counseling Services, [https://eoss.asu.edu/counseling](https://eoss.asu.edu/counseling) is available if you wish to discuss any concerns confidentially and privately. ASU online students may access 360 Life Services, [https://goto.asuonline.asu.edu/success/online-resources.html](https://goto.asuonline.asu.edu/success/online-resources.html).

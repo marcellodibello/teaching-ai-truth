@@ -6,7 +6,7 @@
 <title>{{title}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -62,66 +62,43 @@
   window.addEventListener('resize', mark);
   mark();
 
-  // schedule sidebar: highlight the week you are reading, mark today;
-  // on small screens a button opens it
-  var box = document.querySelector('.weeks');
-  if (!box) return;
-  var side = document.getElementById('timeline');
-  var sideBtn = document.getElementById('side-btn');
-  var weekLinks = Array.prototype.slice.call(side.querySelectorAll('a.wk-link'));
-  var weeks = weekLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  var last = null, todayLink = addToday();
-  // a "Today" line between the weeks; a click goes to the next class.
-  // To see the page as on another day, add e.g. ?today=2027-02-24 to its address.
-  function addToday() {
-    var m = /[?&]today=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);
-    var d = m ? new Date(+m[1], m[2] - 1, +m[3]) : new Date();
-    var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-    var rows = Array.prototype.slice.call(side.querySelectorAll('li[data-date]')).filter(function (r) { return r.dataset.date; });
-    if (!rows.length) return null;
-    var next = rows.filter(function (r) { return r.dataset.date >= iso; })[0];
-    var li = document.createElement('li'), a = document.createElement('a');
-    li.className = 'today';
-    a.href = (next || rows[rows.length - 1]).querySelector('.wk-link').getAttribute('href');
-    a.title = next ? 'Go to the next class' : 'Go to the last class';
-    a.textContent = 'Today · ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    li.appendChild(a);
-    rows[0].parentNode.insertBefore(li, next || null);
-    return a;
-  }
-  function toggle(open) {
-    document.body.classList.toggle('side-open', open);
-    sideBtn.setAttribute('aria-expanded', open);
-    if (open) reveal();
-  }
-  function reveal() {   // keep the highlighted week visible when the list itself scrolls
-    var a = weekLinks[last] || todayLink;
-    if (a) side.scrollTop += a.getBoundingClientRect().top - side.getBoundingClientRect().top - side.clientHeight / 2;
-  }
-  function follow() {
-    var r = box.getBoundingClientRect(), cur = -1;   // -1: not reading the schedule
-    if (r.top <= line() && r.bottom > 160) {
-      cur = 0;
-      weeks.forEach(function (w, i) { if (w.getBoundingClientRect().top <= 160) cur = i; });
-    }
-    if (cur === last) return;
-    last = cur;
-    weekLinks.forEach(function (a, i) {
-      a.classList.toggle('cur', i === cur);
-      if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-    });
-    sideBtn.textContent = cur < 0 ? 'Weeks' : weekLinks[cur].querySelector('.w').textContent + ' · ' + weekLinks[cur].querySelector('.d').textContent;
-    reveal();
-  }
-  sideBtn.addEventListener('click', function () { toggle(!document.body.classList.contains('side-open')); });
+  // links within the page: the text fades out, the page jumps, the text fades in; nothing slides.
+  // Visitors who ask their device for less motion get a plain jump.
+  var page = document.querySelector('main'), busy = false;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.addEventListener('click', function (e) {
-    if (e.target !== sideBtn && (!side.contains(e.target) || e.target.closest('a'))) toggle(false);
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var hash = a.getAttribute('href'), spot = document.getElementById(hash.slice(1));
+    if (!spot || calm.matches || !page.animate) return;
+    e.preventDefault();
+    if (busy) return;
+    busy = true;
+    var out = page.animate({ opacity: [1, 0] }, { duration: 110, easing: 'ease-out', fill: 'forwards' });
+    out.onfinish = function () {
+      if (location.hash === hash) spot.scrollIntoView(); else location.hash = hash;
+      page.animate({ opacity: [0, 1] }, { duration: 260, easing: 'ease-out' });
+      out.cancel();
+      busy = false;
+    };
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
-  window.addEventListener('scroll', follow, { passive: true });
-  window.addEventListener('resize', follow);
-  follow();
 
+  // a "Today" line in the weeks-at-a-glance list; a click goes to the next class.
+  // To see the page as on another day, add e.g. ?today=2027-02-24 to its address.
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.glance li[data-date]')).filter(function (r) { return r.dataset.date; });
+  if (!rows.length) return;
+  var m = /[?&]today=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);
+  var d = m ? new Date(+m[1], m[2] - 1, +m[3]) : new Date();
+  var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  var next = rows.filter(function (r) { return r.dataset.date >= iso; })[0];
+  if (!next || iso < rows[0].dataset.date) return;   // only while the course is running
+  var li = document.createElement('li'), a = document.createElement('a');
+  li.className = 'today';
+  a.href = next.querySelector('.go').getAttribute('href');
+  a.title = 'Go to the next class';
+  a.textContent = 'Today · ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  li.appendChild(a);
+  next.parentNode.insertBefore(li, next);
 })();
 </script>
 </body>

@@ -12,6 +12,8 @@ How the Markdown becomes the page
   meets: / room: /         course details shown under the title, with icons
   instructor: / email: /
   office hours:
+  new: ...                 optional, one line per item: a "What's new" panel at the
+                           top of the page (no "new:" lines = no panel)
   ---
   # Title                  first top-level heading = the page title
   (lines under the title)  the small subtitle under it
@@ -21,11 +23,11 @@ How the Markdown becomes the page
   ## Wk 5 - Feb 9, 2027    inside a section: a week ("Wk/Week/Exam ... - date");
   **Week title**           the first bold line under it is the week's title
   ## Anything else         an ordinary sub-heading
-A section that contains weeks starts with an "at a glance" list of them,
-and each week ends with links to the previous and next week. A sidebar stays
-beside the page with every week, its date, what is due, and a line for today.
+A section that contains weeks starts with an "at a glance" table of them, with
+what is due and a line for today; each week ends with links to the previous and
+next week.
   Due: First essay         inside a week: a deadline, shown in the week and in the
-  Due Feb 19: First essay  sidebar (add a day if it is not the day of class)
+  Due Feb 19: First essay  table (add a day if it is not the day of class)
 """
 import datetime
 import hashlib
@@ -117,7 +119,7 @@ DUE_LINE = re.compile(r"^\**Due(?:\s+([^:*]+?))?\s*:\**\s*(.+?)\s*$", re.M)
 
 
 def timeline_notes(title, body):
-    """Short notes shown under a week in the schedule sidebar: (style, text, target).
+    """Short notes shown beside a week in the "at a glance" table: (style, text, target).
     The target is the spot within the week that a click goes to ("" = not a link)."""
     notes = []
     if re.search(r"no class", title, re.I):
@@ -143,7 +145,7 @@ def iso_date(d):
 
 
 def add_targets(h, week_id):
-    """Name the exercise, exam and deadline of a week, so that the sidebar can link to them."""
+    """Name the exercise, exam and deadline of a week, so that the table can link to them."""
     h = re.sub(r"<h4>(?=Exercise)", f'<h4 id="{week_id}-exercise">', h, count=1)
     h = re.sub(r"<h4>(?=Exam\b)", f'<h4 id="{week_id}-exam">', h, count=1)
     return h.replace('<p class="due">', f'<p class="due" id="{week_id}-due">', 1)
@@ -164,6 +166,13 @@ def week_body(body):
     h = re.sub(r"<p><em>([^<]*)</em></p>", r"<h4>\1</h4>", h)
     h = re.sub(r"(<h4>Additional[^<]*</h4>\s*)<ul>", r'\1<ul class="extra">', h)
     return title, h
+
+
+def due_links(w):
+    """What is due in a week, as links for the "at a glance" list."""
+    return "".join(
+        f'<a class="{kind}" href="#{w["id"]}-{target}">{html.escape(note)}</a>'
+        for kind, note, target in w["notes"] if target)
 
 
 def build_section(name, body, used):
@@ -206,29 +215,17 @@ def build_section(name, body, used):
             if not ws:
                 continue
             items = "".join(
-                f'<li><a href="#{w["id"]}"><span class="n">{w["num"]}</span>'
-                f'<span class="t">{html.escape(w["title"] or w["label"])}</span>'
-                f'<span class="d">{html.escape(short_date(w["date"]))}</span></a></li>'
+                f'<li data-date="{iso_date(w["date"])}"><a class="go" href="#{w["id"]}"><span class="n">{w["num"]}</span>'
+                f'<span class="t">{html.escape(w["title"] or w["label"])}</span></a>'
+                f'<span class="dues">{due_links(w)}</span>'
+                f'<span class="d">{html.escape(short_date(w["date"]))}</span></li>'
                 for w in ws)
             head = f"<h3>{html.escape(gname)}</h3>" if gname else ""
             g.append(f'<div class="glance-group">{head}<ul>{items}</ul></div>')
-        out.append(f'<nav class="glance" aria-label="Weeks at a glance">{"".join(g)}</nav>')
+        out.append(f'<nav class="glance" aria-label="Weeks at a glance">'
+                   '<div class="glance-head" aria-hidden="true"><span>Unit</span><span>Week</span><span>Topic</span><span>Date</span></div>'
+                   f'{"".join(g)}</nav>')
 
-        # sidebar beside the whole page: every week, its date and what is due
-        # (the script in template.html adds the "Today" line, using data-date)
-        rows = "".join(
-            f'<li data-date="{iso_date(w["date"])}"><a class="wk-link" href="#{w["id"]}" title="{html.escape(w["title"])}">'
-            f'<span class="w">{html.escape(w["label"])}</span><span class="d">{html.escape(short_date(w["date"]))}</span>'
-            + "</a>"
-            + "".join(
-                f'<a class="note {kind}" href="#{w["id"]}-{target}">{html.escape(note)}</a>' if target
-                else f'<span class="note {kind}">{html.escape(note)}</span>'
-                for kind, note, target in w["notes"])
-            + "</li>"
-            for w in weeks)
-        sidebar = ('<aside class="side"><nav id="timeline" aria-label="Weeks and deadlines">'
-                   f'<ul>{rows}</ul></nav></aside>'
-                   '<button class="side-btn" id="side-btn" aria-expanded="false" aria-controls="timeline">Weeks</button>')
         out.append('<div class="weeks">')
 
     for i, b in enumerate(blocks):
@@ -304,18 +301,30 @@ def info_list(settings):
     return f'<ul class="info">{"".join(rows)}</ul>' if rows else ""
 
 
+def news_box(items):
+    """The "What's new" lines under the course details ("new: ..." in the settings block; none = nothing shown)."""
+    if not items:
+        return ""
+    lines = "".join(f"<li>{re.sub('^<p>|</p>$', '', md(i))}</li>" for i in items)
+    return f'<div class="news"><h2>What’s new</h2><ul>{lines}</ul></div>'
+
+
 def main():
     text = SOURCE.read_text(encoding="utf-8")
     # optional settings block at the very top of the file, e.g.
     #   ---
     #   short title: PHI 420/555 · Spring 2027
     #   ---
-    settings = {}
+    settings, news = {}, []
     m = re.match(r"---\s*\n(.*?)\n---\s*\n", text, flags=re.S)
     if m:
         for line in m.group(1).splitlines():
             key, sep, value = line.partition(":")
             if sep:
+                if key.strip().lower() == "new":
+                    if value.strip():
+                        news.append(value.strip())
+                    continue
                 settings[key.strip().lower()] = value.strip()
         text = text[m.end():]
     chunks = split_on(text, 1)
@@ -345,7 +354,7 @@ def main():
     page = (page.replace("{{brand}}", html.escape(brand))
                 .replace("{{title}}", html.escape(main_title))
                 .replace("{{tagline}}", html.escape(tagline))
-                .replace("{{info}}", page_info)
+                .replace("{{info}}", page_info + news_box(news))
                 .replace("{{subtitle}}", subtitle)
                 .replace("{{nav}}", "".join(nav))
                 .replace("{{sidebar}}", "".join(sidebars))
@@ -370,7 +379,7 @@ EXTRA_PAGE = """<!DOCTYPE html>
 <title>{title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400&display=swap">
 <link rel="stylesheet" href="../style.css?v={version}">
 </head>
 <body>

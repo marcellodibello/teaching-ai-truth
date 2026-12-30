@@ -1,5 +1,5 @@
 ---
-short title: PHI 420/555 · Spring 2027
+short title: PHI 420/555
 meets: Tu, 1:30–4:00 pm
 room: Tempe, COOR 3301
 instructor: Marcello Di Bello

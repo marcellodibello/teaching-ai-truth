@@ -258,6 +258,31 @@ main { max-width: 792px; }
   .glance li:not(.today) { padding: 4px 0; gap: 0 12px; }
   .glance .dues { padding-left: 48px; }
 }
+/* dark at night: follows the visitor's device, with the night colours of marcellodibello.com.
+   To switch it off, delete this block. Printing always stays dark on white. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #16202a; --band: #1b2733; --rule: #2f4151;
+    --ink: #e6ebef; --text: #dde3e8; --grey: #a3b1bd; --faint: #7f909e;
+    --accent: #7cc0ee; --accent-soft: #45677f; --today: #f0955c;
+  }
+  .bar { background: rgba(22, 32, 42, .95); }
+  .links a, .wk .body ul.extra li { color: #b9c4cd; }
+  .links a:hover { color: var(--ink); }
+  .links a.cur { color: var(--accent); }
+  .menu-btn { background: transparent; border-color: var(--grey); }
+  body.menu-open .links { background: var(--bg); border-bottom-color: var(--rule); box-shadow: 0 18px 30px rgba(0, 0, 0, .4); }
+  .sec:nth-of-type(even) .wk + .wk, .sec:nth-of-type(even) .glance a { border-color: var(--rule); }
+  .glance-head, .unit { border-color: #6c7f8e; }
+  .news { background: #1f2e3c; }
+  .news a { text-decoration-color: var(--accent-soft); }
+  /* the logo: navy lines become light blue, white parts take the background */
+  .logo svg [fill="#1f3a8a"] { fill: var(--accent); }
+  .logo svg [stroke="#1f3a8a"] { stroke: var(--accent); }
+  .logo svg [stroke="rgba(31,58,138,.28)"] { stroke: rgba(124, 192, 238, .38); }
+  .logo svg [fill="#fff"] { fill: var(--bg); }
+}
 @media print {
   .bar, .pn, .glance, .side, .side-btn { display: none; }
   .sec { padding-top: 24px; }

@@ -60,7 +60,7 @@ In our example, the job of learning from data consists in fitting a line through
 
 ## A4. The loss landscape
 
-Every pair of weight values (a, b) in our model—recall, the line with equation **predicted exam score = a × hours of study + b**—is associated with a loss relative to some training data.  We can picture that relationship between certain weight values and the loss as **a landscape**: **a** runs east–west, **b** runs north–south, and the **height** of the ground is the loss. The goal is to find the location where we are at the lowest altitude (i.e. where the loss is smallest). 
+Every pair of weight values (a, b) in our model—recall, the line with equation *predicted exam score = a × hours of study + b*—is associated with a loss relative to some training data.  We can picture that relationship between certain weight values and the loss as a **landscape**: **a** runs east–west, **b** runs north–south, and the height of the ground is the loss. The goal is to find the location where we are at the lowest altitude (i.e. where the loss is smallest). 
 
 Pictorially, the loss landscape looks something like this:
 
@@ -72,20 +72,20 @@ The picture below shows the loss landscape from above:
 
 Think of a hiking map which, for each (a, b) location (the weight values), gives the altitude (the loss). Each ring connects points at the same altitude (equal loss), and the star marks the lowest point (a = 5.99, b = 40.76). Training means getting to the location with the star.
 
-There is a catch: *what if we can't have the whole map?* Calculating the loss at even one location means checking the line against every student. With billions of weights (or parameters), the landscape has billions of directions, and drawing the full hiking map is out of the question. We need a way to find low ground without having a full map. But how? It is like hiking looking for the way downhill, but in the fog. This is the challenge of machine learning. 
+There is a catch: *what if we can't have the whole map?* Calculating the loss at even one location means checking the line against every student. That is still doable in our simple example with only two weights and ten data points. But, in mora realistic examples with billions of weights (or parameters), the landscape has billions of directions, and drawing the full hiking map would be out of the question. We need a way to find low ground without having a full map. But how? It is like hiking looking for the way downhill, but in the fog. This is the challenge of machine learning. 
 
 ## A5. Which way is downhill?  The nudge test 
 
 So how do we find our way downhill in the fog? More specifically, how do we find the weight values (a, b) that make the loss the lowest? We'll set our earlier guess aside and start where a machine that knows nothing would start: **a = 0, b = 0**. It could also assign random values. But with zeros for both weights, the model would be:
 
-> **predicted exam score = 0 × hours of study + 0**
+> predicted exam score = 0 × hours of study + 0
 
-Every prediction would be 0, and every miss would be minus the recorded score in the data. Squaring the misses and averaging them gives a huge loss: 45,903 ÷ 10 = **4,590.3**.
+Every prediction would be 0, and every miss would be minus the recorded score in the data. Squaring the misses and averaging them gives a huge loss: 45,903 ÷ 10 = 4,590.3.
 
 To find our way downhill, what do we do? First, we want to determine in which direction (east/west, north/south) the ground slopes downhill, or in other words, which changes to the weights lower the loss. To check that, we can use the **nudge test**: change one weight by a tiny amount, keep the other weight fixed, and see what happens to the loss.
 
-- **Nudge a** from 0 to 0.01. The loss falls from 4,590.30 to 4,584.04, a drop of **6.26**.
-- **Nudge b** from 0 to 0.01. The loss falls from 4,590.30 to 4,588.97, a drop of **1.33**.
+- Nudge **a** from 0 to 0.01. The loss falls from 4,590.30 to 4,584.04, a drop of 6.26.
+- Nudge **b** from 0 to 0.01. The loss falls from 4,590.30 to 4,588.97, a drop of 1.33.
 
 We notice two things here. First, both nudges lowered the loss. Second, the two drops are not the same size: nudging **a** helped almost five times as much as nudging **b**. So, from where we stand, both weights should go up, but raising **a** lowers the loss faster than raising **b**.
 
@@ -95,15 +95,15 @@ The other thing to keep in mind is that the size of the nudge should be tiny. If
 
 ![A side view of the loss as a changes and b stays at 0: a U-shaped valley. A tiny nudge from a = 0 goes downhill; a = 30 is past the valley and higher than the start](images/exA_04_side_view.svg)
 
-You might be asking, why nudge the weights *upwards?* The nudge could go the other way around. Nudging **a** *down* by 0.01 makes the loss *rise* from 4,590.30 to 4,596.57, by 6.27. This is the mirror image of the upward nudge. For a tiny nudge, the ground is basically a straight ramp, so going one way down by some amount means going the other way up by the same amount. One nudge per weight is enough to tell us both how steep the ground is and which way is down. (Averaging an upward and a downward nudge gives a slightly more precise number, but the difference here is negligible.)
+You might be asking, why nudge the weights *upwards?* The nudge could go the other way around. Nudging **a** *down* by 0.01 makes the loss *rise* from 4,590.30 to 4,596.57, by 6.27. This is the mirror image of the upward nudge. For a tiny nudge, the ground is basically a straight ramp, so going one way down by some amount means going the other way up by the same amount. 
 
 ## A6. The slope and the gradient 
 
-So now we know which way we should change the weights, and that, at our current location, changing **a** has more impact on the loss than changing **b**. But how do we actually change the values of the weights **a** and **b**? The nudges themselves can't tell us. We could keep nudging day and night, 0.01 at a time, but that would take thousands of nudges. We need to take bigger steps. But how big should these steps be? 
+So we know which way we should change the weights, and that, at our current location, changing **a** has more impact on the loss than changing **b**. But how do we actually change the values of the weights **a** and **b**? The nudges themselves can't tell us. We could keep nudging day and night, 0.01 at a time. That would take thousands of nudges. We need to take bigger steps. How big should the steps be? 
 
-Before we get to a formula for how to change the weights so that we lower the loss, we first need to better understand how fast the loss changes around the specific location we are at, in this case (0,0), as we change the weights. The drops themselves we have seen before, 6.26 and 1.33, are absolute numbers and depend on how big a nudge we happened to choose. How fast the loss changes works like speed. How far a car travels depends on how long we watch it. To get its speed, we divide the distance traveled by the time. Similarly, here we should divide the change in the loss by the size of the nudge. For **a** we get −6.26 ÷ 0.01 ≈ **−626**; for **b**, we get −1.33 ÷ 0.01 ≈ **−133**. 
+Before we get to a formula for how to change the weights so that we lower the loss, we first need to better understand how fast the loss changes around the specific location we are at, in this case (0,0), as we change the weights. The drops themselves we have seen before, 6.26 and 1.33, are absolute numbers and depend on how big a nudge we happened to choose. How fast the loss changes works like speed. How far a car travels depends on how long we watch it. To get its speed, we divide the distance traveled by the time. Similarly, here we should divide the change in the loss by the size of the nudge. For **a** we get −6.26 ÷ 0.01 ≈ −626; for **b**, we get −1.33 ÷ 0.01 ≈ −133. 
 
-Here is a bit of key terminology to keep in mind. How fast the loss changes as a result of changing a weight is called the **slope**. The two slopes together for the two weights are called the **gradient**, which is (−626.5, −133.0) when calculated exactly. 
+Here is a bit of key terminology to keep in mind. How fast the loss changes as a result of changing a weight is called the **slope**. The two slopes together for the two weights are called the **gradient**, which is (−626, −133.0). 
 
 The two slopes in the gradient tell us how fast the loss changes around location (0, 0): the loss falls almost five times as fast when we increase **a** as when we increase **b** (the rate of change is −626 versus −133). The minus sign means that the loss goes *down* as the weight goes *up*.  (A plus sign would mean  the loss goes up as the weight goes up, so we should decrease the weight.) So the two slopes show us two facts: 
 	(i) we should increase both weights, and
@@ -111,7 +111,7 @@ The two slopes in the gradient tell us how fast the loss changes around location
 
 But all this seems old news. The drops in the loss resulting from the tiny nudges had already shown us both facts. So what have we gained? The drops depend on the size of the nudge: a nudge twice as big would have given a drop about twice as big. The slopes don't. They describe the ground itself, however tiny the nudge we used to measure it. That is why we can put them into a formula to calculate the new weights, as we'll see in A8. 
 
-> **For the curious: the exact slopes.** Let $x_i$ be the hours studied by student $i$ and $y_i$ that student's real score, for $i = 1, \dots, n$, with $n = 10$. The loss is a function of the two weights. Here the variables are the weights $a$ and $b$. The data, $x_i$ and $y_i$, are fixed numbers.
+> *For the curious: the exact slopes.* Let $x_i$ be the hours studied by student $i$ and $y_i$ that student's real score, for $i = 1, \dots, n$, with $n = 10$. The loss is a function of the two weights. Here the variables are the weights $a$ and $b$. The data, $x_i$ and $y_i$, are fixed numbers.
 >
 > $$L(a, b) = \frac{1}{n} \sum_{i=1}^{n} (a x_i + b - y_i)^2$$
 >
@@ -119,7 +119,7 @@ But all this seems old news. The drops in the loss resulting from the tiny nudge
 >
 > $$\frac{\partial L}{\partial a}(a, b) = \lim_{t \to 0} \frac{L(a + t, b) - L(a, b)}{t}$$
 >
-> This is the nudge test made exact: $t$ is the size of the nudge, the fraction is the change in the loss divided by the nudge, and the limit is the value the fraction approaches as the nudge shrinks to zero. The partial derivative with respect to $b$ is defined in the same way, with $a$ held fixed. What we called the two **slopes** are these two partial derivatives.
+> This is the nudge test made exact: $t$ is the size of the nudge, the fraction is the change in the loss divided by the nudge, and the limit is the value the fraction approaches as the nudge shrinks to zero. The partial derivative with respect to $b$ is defined in the same way, with $a$ held fixed. What we called the two slopes are these two partial derivatives.
 >
 > Differentiating $L$ with the chain rule gives:
 >
@@ -127,7 +127,7 @@ But all this seems old news. The drops in the loss resulting from the tiny nudge
 >
 > Since $a x_i + b - y_i$ is the miss for student $i$, this says in words: slope for **a** = 2 × average(miss × hours), and slope for **b** = 2 × average(miss).
 >
-> The **gradient** is the vector of the two partial derivatives:
+> The gradient is the vector of the two partial derivatives:
 >
 > $$\nabla L(a, b) = \left( \frac{\partial L}{\partial a}, \frac{\partial L}{\partial b} \right)$$
 >
@@ -141,11 +141,11 @@ Let's recap. We are looking for the best model, that is, the line whose predicti
 
 For a machine to do this, the method must be an **algorithm**: a series of well-specified steps that a machine can follow. The algorithm we will use is called **gradient descent**, because it uses the gradient (the two slopes) to walk downhill. It goes like this:
 
-1. **Start** somewhere: set the weights to zero, or to random values.
-2. **Measure** the slope of each weight at the current location, e.g. using the nudge test (or other methods such as backpropagation in more complicated models with more weights).
-3. **Update** each weight, using its slope and a weight update formula (described below).
-4. **Check** the loss of the model with the new weights.
-5. **Repeat** from 2, starting from the new location, until the loss has stopped falling.
+1. *Start* somewhere: set the weights to zero, or to random values.
+2. *Measure* the slope of each weight at the current location, e.g. using the nudge test (or other methods such as backpropagation in more complicated models with more weights).
+3. *Update* each weight, using its slope and a weight update formula (described below).
+4. *Check* the loss of the model with the new weights.
+5. *Repeat from 2, starting from the new location, until the loss has stopped falling.
 
 Each round of measuring, updating and checking the loss is one **step** of gradient descent.
 
@@ -175,10 +175,10 @@ Let's now work out a few steps of gradient descent, while holding a fixed step s
 
 We are starting at a = 0, b = 0, loss 4,590.3, and the nudge test gave slopes of −626.5 for **a** and −133.0 for **b**.
 
-- **a**: 0 − 0.02 × (−626.5) = 0 + 12.53 = **12.53**
-- **b**: 0 − 0.02 × (−133.0) = 0 + 2.66 = **2.66**
+- **a**: 0 − 0.02 × (−626.5) = 0 + 12.53 = 2.53
+- **b**: 0 − 0.02 × (−133.0) = 0 + 2.66 = 2.66
 - New line: score = 12.53 × hours + 2.66. 
-- New loss: **299.06**, down from 4,590.30. (We keep two decimals here because the nudges in step 2 will change the loss only slightly.)
+- New loss: 299.06, down from 4,590.30. (We keep two decimals here because the nudges in step 2 will change the loss only slightly.)
 
 This is the new line plotted against the training data we have. 
 
@@ -204,17 +204,17 @@ This is where we are now in the loss landscape:
 Now we do exactly the same thing again from the new spot in our loss landscape. We are now in position (12.53, 2.66) with a loss of about 299. Can we go further downhill? We start with a nudge test like before.  We have to measure again, because the old slopes were only true at location (0, 0). At the new location (12.53, 2.66), they will likely be different. The profile of the landscape likely changes at every position. 
 
 **New nudge test:**
-- Nudge a from 12.53 to 12.54: the loss goes from 299.06 to 298.80, a change of −0.26. Slope for a ≈ −0.26 ÷ 0.01 = **−26.0**.
-- Nudge b from 2.66 to 2.67: the loss goes from 299.06 to 298.86, a change of −0.20. Slope for b ≈ −0.20 ÷ 0.01 = **−19.9**.
+- Nudge a from 12.53 to 12.54: the loss goes from 299.06 to 298.80, a change of −0.26. Slope for a ≈ −0.26 ÷ 0.01 = −26.0.
+- Nudge b from 2.66 to 2.67: the loss goes from 299.06 to 298.86, a change of −0.20. Slope for b ≈ −0.20 ÷ 0.01 = −19.9.
 
 Both slopes are still negative, so both weights should still go up. But notice how much gentler the ground is than at the start (−26 instead of −626 for a). And **b**'s slope is now almost as large as **a**'s: raising the baseline would help the students who studied little, who have the biggest misses.
 
 The step size stays at 0.02. But the slopes are now much smaller, so the weights move much less: **a** moves by 0.52, not 12.53.
 
 **Update:**
-- a: 12.53 − 0.02 × (−26.0) = 12.53 + 0.52 = **13.05**
-- b: 2.66 − 0.02 × (−19.9) = 2.66 + 0.40 = **3.06**
-- New loss: **285.8**, down from 299.1.
+- a: 12.53 − 0.02 × (−26.0) = 12.53 + 0.52 = 13.05
+- b: 2.66 − 0.02 × (−19.9) = 2.66 + 0.40 = 3.06
+- New loss: 285.8, down from 299.1.
 
 This is a smaller improvement than step 1, because the ground is much flatter here.  The graph below shows the new line, with the previous one in grey. 
 
@@ -250,7 +250,7 @@ Notice that step 1 jumps almost all the way across the map. After step 1, the ne
 So, as noted before, gradient descent is like walking downhill in fog: feel the slope under your feet, take a step, and feel again. It never needs to see the whole landscape.
 
 
-> **For the curious: why not just solve for the lowest point?** Calculus gives a formula for the slope at any point, and at the lowest point both slopes are zero. So why not set both slope formulas to zero and solve? Recall the two partial derivatives from A6. At the lowest point both are zero:
+> *For the curious: why not just solve for the lowest point?* Calculus gives a formula for the slope at any point, and at the lowest point both slopes are zero. So why not set both slope formulas to zero and solve? Recall the two partial derivatives from A6. At the lowest point both are zero:
 >
 > $$\frac{2}{n}\sum_{i=1}^{n}(a x_i + b - y_i) = 0 \qquad\qquad \frac{2}{n}\sum_{i=1}^{n}(a x_i + b - y_i)\,x_i = 0$$
 >
@@ -280,10 +280,10 @@ First, recall that we used a step size of 0.02 in gradient descent. Why? What ab
 ![Two charts of the loss for four step sizes, on a scale where each gridline is ten times the one below. Left, the first 30 steps: 0.045 climbs past a million while the others fall. Right, all 600 steps: 0.01 falls slowly, 0.02 steadily, 0.04 reaches the bottom first](images/exA_10_step_sizes.svg)
 
 
-- **0.01:** it is a safe step size but leads to very slow training. After 600 steps, gradient descent has still not reached the bottom of the loss. 
-- **0.02:** it is the step size we used in the example. The bottom is reached in about 500 steps.
-- **0.04:** it is slow at first, but then it is the fastest.  The bottom is reached in about 250 steps. 
-- **0.045:** this step size is bad. The loss passes a million by about step 20. Training blows up.
+- 0.01: it is a safe step size but leads to very slow training. After 600 steps, gradient descent has still not reached the bottom of the loss. 
+- 0.02: it is the step size we used in the example. The bottom is reached in about 500 steps.
+- 0.04: it is slow at first, but then it is the fastest.  The bottom is reached in about 250 steps. 
+- 0.045: this step size is bad. The loss passes a million by about step 20. Training blows up.
 
 In this example, training blows up with any step size above about 0.042. The best step size is often not far below that point, but for large models there is no easy way to know in advance where the point is. In practice, people find a good step size by trying several values. 
 
@@ -329,10 +329,10 @@ We now can use it to predict the scores of the new students, and then we compare
 | Miss | −1.3 | +2.7 | −0.3 | +2.7 | −0.3 |
 | Miss squared | 1.69 | 7.29 | 0.09 | 7.29 | 0.09 |
 
-The average of the squared misses is (1.69 + 7.29 + 0.09 + 7.29 + 0.09) ÷ 5 ≈ **3.3**. So we now have two losses for the same line:
+The average of the squared misses is (1.69 + 7.29 + 0.09 + 7.29 + 0.09) ÷ 5 ≈ 3.3. So we now have two losses for the same line:
 
-- The **training loss** is the loss on the ten students used in training: **4.6**.
-- The **test loss** is the loss on the five new students: **3.3**.
+- The **training loss** is the loss on the ten students used in training: 4.6.
+- The **test loss** is the loss on the five new students: 3.3.
 
 The two are close, which is good news. Our line works as well on students it has not seen as on those it was trained on. The test loss is lower, but with only five new students this is probably luck.
 
@@ -344,7 +344,7 @@ We know that no straight line can do better than ours on the training data, so w
 
 > predicted exam score = a × hours + b + c × hours²
 
-This is a new model class, with 3 weights instead of 2. After training on the same ten students, the best weights are a = 5.41, b = 41.76 and c = 0.06. Since **c** is so small, the curve is almost straight. The training loss goes down only a little, from 4.6 to **4.5**. The test loss goes down a little too, from 3.3 to **2.9**. So far, so good.
+This is a new model class, with 3 weights instead of 2. After training on the same ten students, the best weights are a = 5.41, b = 41.76 and c = 0.06. Since **c** is so small, the curve is almost straight. The training loss goes down only a little, from 4.6 to 4.5. The test loss goes down a little too, from 3.3 to 2.9. So far, so good.
 
 How was this curve trained? We can do it just as we did for the line. At each step, we nudge each of the three weights to measure its slope, and then update it with the same formula (with a much smaller step size). Nobody could do this by hand: it takes about 100,000 steps, but a computer does it quickly. (To get the weights, the easiest way is to use a Python tool that fits curves to data, such as [polyfit](https://numpy.org/doc/stable/reference/generated/numpy.polyfit.html).)
 
@@ -373,7 +373,7 @@ The curve goes through every circle, but between circles it swings wildly. So it
 
 So a lower training loss does not guarantee a lower test loss. Real data are noisy. The line ignores small ups and downs and follows the general pattern. The curve bends to follow every student. It is as though it memorizes the noise in the training data without learning the actual pattern. This is called **overfitting**. (The opposite problem, a model too simple to capture the pattern, is called **underfitting**.)  
 
-> **For the curious: try it yourself.** This short Python program trains the models in this section and computes their losses. You don't need to install anything: paste it into a free online notebook such as [Google Colab](https://colab.research.google.com) (you need a Google account) and run it. Then change the number of weights and run it again. You can also change the data, or add students of your own: each new student needs one number in the hours list and one in the scores list. Lines that start with `#` are notes for the reader; the computer ignores them.
+> *For the curious: try it yourself.* This short Python program trains the models in this section and computes their losses. You don't need to install anything: paste it into a free online notebook such as [Google Colab](https://colab.research.google.com) (you need a Google account) and run it. Then change the number of weights and run it again. You can also change the data, or add students of your own: each new student needs one number in the hours list and one in the scores list. Lines that start with `#` are notes for the reader; the computer ignores them.
 >
 > ```python
 > # numpy is a standard Python package for working with numbers
@@ -431,12 +431,12 @@ Gradient descent finds the weights that minimize the loss on the training data, 
 
 Two kinds of choices went into our model. Only the first was learned from the data.
 
-**1. What value to give the weights of the model.** In our example, the weights were **a** and **b**. The learning algorithm, gradient descent in our case, found the best values for those.
+1. *What value to give the weights of the model.* In our example, the weights were **a** and **b**. The learning algorithm, gradient descent in our case, found the best values for those.
 
-**2. How to pick the hyperparameters of the model.** These are settings that people choose *before* training starts. There are two kinds of hyperparameters:
+2. *How to pick the hyperparameters of the model*. These are settings that people choose *before* training starts. There are two kinds of hyperparameters:
 
-- Some hyperparameters decide the model class we use in training. It could be a straight line, a curve, or something else. It could have 2 weights, 10 or many billions. (For a neural network, we should decide how many layers, how many neurons in each layer, and so on.) 
-- Other hyperparameters matter for how training is done, such as the step size (A10 above), how many students to use at each step (A11 above), and the number of steps.
+	- Some hyperparameters decide the model class we use in training. It could be a straight line, a curve, or something else. It could have 2 weights, 10 or many billions. (For a neural network, we should decide how many layers, how many neurons in each layer, and so on.) 
+	- Other hyperparameters matter for how training is done, such as the step size (A10 above), how many students to use at each step (A11 above), and the number of steps.
 
 People choose the hyperparameters by trying several options and comparing how well they do on data not used in training. That is what we did in A13. The search for good hyperparameters can be automated, but people still decide which options to try and how to compare them.
 
@@ -448,7 +448,7 @@ Now, what data should we use to compare models with different hyperparameters? N
 
 There is a third kind of choice that lies even further outside training.
 
-**3. How to formulate the problem for which we need a model.** We should think about what we want to predict and how. We chose to predict exam scores. But why are we interested in exam scores? Is it because they are a good measure of student learning? What if they are not? Next, we should think about which data to collect and then use. We used data about hours of study, but not data about hours of sleep or help at home. We also used last year's class. Will this year's be similar? There are many questions that go into formulating the problem. 
+3. *How to formulate the problem for which we need a model*. We should think about what we want to predict and how. We chose to predict exam scores. But why are we interested in exam scores? Is it because they are a good measure of student learning? What if they are not? Next, we should think about which data to collect and then use. We used data about hours of study, but not data about hours of sleep or help at home. We also used last year's class. Will this year's be similar? There are many questions that go into formulating the problem. 
 
  It's easy to say that a model "learned from the data", as if nobody had decided anything. But the machine only searches for the best weights *within* the countless choices that people have made, either implicitly or explicitly. 
 

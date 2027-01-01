@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" width="700" height="420" font-family="Helvetica, Arial, sans-serif">
+<title>Example A: the line after step 2</title>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+<marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+</defs>
+<rect width="700" height="420" fill="white"/>
+<text xml:space="preserve" x="350.0" y="30" font-size="17" fill="#1f2937" text-anchor="middle" font-weight="bold" font-style="normal">After step 2: score = 13.05 × hours + 3.06 (loss 285.8)</text>
+<rect x="80" y="70" width="560" height="270" rx="2" fill="#fafafa" stroke="#9ca3af" stroke-width="1"/>
+<text xml:space="preserve" x="74" y="344.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-style="normal">0</text>
+<text xml:space="preserve" x="74" y="299.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-style="normal">20</text>
+<text xml:space="preserve" x="74" y="254.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-style="normal">40</text>
+<text xml:space="preserve" x="74" y="209.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-style="normal">60</text>
+<text xml:space="preserve" x="74" y="164.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-style="normal">80</text>
+<text xml:space="preserve" x="74" y="119.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-style="normal">100</text>
+<text xml:space="preserve" x="74" y="74.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-style="normal">120</text>
+<text xml:space="preserve" x="80.0" y="356" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-style="normal">0</text>
+<text xml:space="preserve" x="204.44444444444446" y="356" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-style="normal">2</text>
+<text xml:space="preserve" x="328.8888888888889" y="356" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<text xml:space="preserve" x="453.3333333333333" y="356" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-style="normal">6</text>
+<text xml:space="preserve" x="577.7777777777778" y="356" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<text xml:space="preserve" x="640" y="372" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-style="normal">hours studied →</text>
+<text xml:space="preserve" x="84" y="64" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-style="normal">exam score</text>
+<line x1="142.22222222222223" y1="232.0" x2="142.22222222222223" y2="303.756415" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="204.44444444444446" y1="223.0" x2="204.44444444444446" y2="274.39432" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="235.55555555555557" y1="211.75" x2="235.55555555555557" y2="259.7132725" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="266.66666666666663" y1="216.25" x2="266.66666666666663" y2="245.03222499999998" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="328.8888888888889" y1="191.5" x2="328.8888888888889" y2="215.67013" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="360.0" y1="182.5" x2="360.0" y2="200.9890825" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="391.11111111111114" y1="187.0" x2="391.11111111111114" y2="186.308035" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="453.3333333333333" y1="162.25" x2="453.3333333333333" y2="156.94593999999998" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="515.5555555555555" y1="160.0" x2="515.5555555555555" y2="127.58384499999997" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="577.7777777777778" y1="137.5" x2="577.7777777777778" y2="98.22174999999999" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="80.0" y1="334.015" x2="640.0" y2="80.28249999999997" stroke="#9ca3af" stroke-width="2"/>
+<line x1="80.0" y1="333.11851" x2="640.0" y2="68.85965500000003" stroke="#ea580c" stroke-width="2.5"/>
+<circle cx="142.22222222222223" cy="232.0" r="5.5" fill="white" stroke="#1f2937" stroke-width="2"/>
+<circle cx="204.44444444444446" cy="223.0" r="5.5" fill="white" stroke="#1f2937" stroke-width="2"/>
+<circle cx="235.55555555555557" cy="211.75" r="5.5" fill="white" stroke="#1f2937" stroke-width="2"/>
+<circle cx="266.66666666666663" cy="216.25" r="5.5" fill="white" stroke="#1f2937" stroke-width="2"/>
+<circle cx="328.8888888888889" cy="191.5" r="5.5" fill="white" stroke="#1f2937" stroke-width="2"/>
+<circle cx="360.0" cy="182.5" r="5.5" fill="white" stroke="#1f2937" stroke-width="2"/>
+<circle cx="391.11111111111114" cy="187.0" r="5.5" fill="white" stroke="#1f2937" stroke-width="2"/>
+<circle cx="453.3333333333333" cy="162.25" r="5.5" fill="white" stroke="#1f2937" stroke-width="2"/>
+<circle cx="515.5555555555555" cy="160.0" r="5.5" fill="white" stroke="#1f2937" stroke-width="2"/>
+<circle cx="577.7777777777778" cy="137.5" r="5.5" fill="white" stroke="#1f2937" stroke-width="2"/>
+<line x1="100" y1="398" x2="124" y2="398" stroke="#ea580c" stroke-width="3"/>
+<text xml:space="preserve" x="132" y="402" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">line after step 2</text>
+<line x1="290" y1="398" x2="314" y2="398" stroke="#9ca3af" stroke-width="3"/>
+<text xml:space="preserve" x="322" y="402" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">line after step 1</text>
+<line x1="480" y1="398" x2="504" y2="398" stroke="#b91c1c" stroke-width="3" stroke-dasharray="3 3"/>
+<text xml:space="preserve" x="512" y="402" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal" font-style="normal">misses</text>
+</svg>

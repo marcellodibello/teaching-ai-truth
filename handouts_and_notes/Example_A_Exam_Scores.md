@@ -54,7 +54,7 @@ Could we do any better? Are there some other values for **a** and **b** that wou
 
 This is a visual comparison between our original guess and the best model. 
 
-![Two panels. Left: the line score = 4 × hours + 50 with red dashed misses to each student; loss 23.1. Right: the best line score = 5.99 × hours + 40.76 with small misses; loss 4.6](images/exA_01_misses.svg)
+![Two panels. Left: the line score = 4 × hours + 50 with the miss of each student in orange; loss 23.1. Right: the best line score = 5.99 × hours + 40.76 with small misses; loss 4.6](images/exA_01_misses.svg)
 
 In our example, the job of learning from data consists in fitting a line through the training data with the goal of finding the best line, i.e. the line that **minimizes the loss** compared to all possible lines. Learning consists in moving from our initial guess toward the best line, without anyone telling the machine where exactly that best line is. But how does a machine find the best line for us?  To see how, we first need the idea of a loss landscape. 
 
@@ -182,7 +182,7 @@ We are starting at a = 0, b = 0, loss 4,590.3, and the nudge test gave slopes of
 
 This is the new line plotted against the training data we have. 
 
-![The line after step 1 plotted against the ten students, with red dashed misses: far below the students who studied little, above those who studied most](images/exA_05_step1.svg)
+![The line after step 1 plotted against the ten students, with the misses in orange: far below the students who studied little, above those who studied most](images/exA_05_step1.svg)
 
 The loss is much lower than before, but can we do any better? We note that the line is far too steep: much too low for students who studied little, too high for those who studied a lot. So we can probably do better. 
 
@@ -367,7 +367,7 @@ The training loss goes down as we add more weights, but the test loss does not. 
 
 What went wrong? The figure shows our line on the left and the curve with 10 weights on the right. The circles are the students in the training data, and the diamonds are the new ones.
 
-![Left: the line fits both the training students and five new students (green diamonds) well. Right: a very flexible curve passes exactly through every training student but swings wildly, missing the new students badly](images/exA_11_overfit.svg)
+![Left: the line fits both the training students and five new students (hollow diamonds) well. Right: a very flexible curve passes exactly through every training student but swings wildly, missing the new students badly](images/exA_11_overfit.svg)
 
 The curve goes through every circle, but between circles it swings wildly. So it ends up missing most of the diamonds by a lot. 
 
@@ -472,3 +472,7 @@ There is a third kind of choice that lies even further outside training.
 | **Slope** | How much the loss changes per small change in one weight (the nudge test) | A6 |
 | **Step** | One update of the weights | A7, A11 |
 | **Training / validation / test data** | Data to learn from / to tune settings / to check honestly at the end | A12, A14 |
+
+---
+
+*Written by Marcello Di Bello with the help of Claude, which also created the figures and the Python code.*

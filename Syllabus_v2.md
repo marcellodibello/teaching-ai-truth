@@ -80,13 +80,9 @@ What does it mean to align AI to human values? Can we teach AI to follow epistem
 	- Ch. 1 "The Roots of Artificial Intelligence" (on the perceptron, a single layer neural network, and what it can and cannot learn from data) 
 	- Ch. 2  "Neural Networks and the Ascent of Machine Learning" (on multilayer neural networks and the backpropagation algorithm)
 
-*Tools to play around with*
-- [Backpropagation Step by Step](handouts_and_notes/interactive/backprop_step_by_step.html) 
-- [Gradient Descent Playground](handouts_and_notes/interactive/gradient_descent_playground.html) 
-
 *Additional readings and materials*
 - Ji et al., [AI Alignment: A Contemporary Survey](https://arxiv.org/abs/2310.19852) (2025), focus on §1 Introduction, especially the RICE framework: Robustness, Interpretability, Controllability, Ethics
--  [Example A: Predicting exam scores](handouts_and_notes/Example_A_Exam_Scores.md) (coruse notes)
+-  [Example A: Predicting exam scores](handouts_and_notes/Example_A_Exam_Scores.md) (course notes)
 
 ## Wk 2 - Jan 19, 2027
 

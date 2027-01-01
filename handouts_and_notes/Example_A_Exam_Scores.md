@@ -145,7 +145,7 @@ For a machine to do this, the method must be an **algorithm**: a series of well-
 2. *Measure* the slope of each weight at the current location, e.g. using the nudge test (or other methods such as backpropagation in more complicated models with more weights).
 3. *Update* each weight, using its slope and a weight update formula (described below).
 4. *Check* the loss of the model with the new weights.
-5. *Repeat from 2, starting from the new location, until the loss has stopped falling.
+5. *Repeat* from 2, starting from the new location, until the loss has stopped falling.
 
 Each round of measuring, updating and checking the loss is one **step** of gradient descent.
 
@@ -204,16 +204,16 @@ This is where we are now in the loss landscape:
 Now we do exactly the same thing again from the new spot in our loss landscape. We are now in position (12.53, 2.66) with a loss of about 299. Can we go further downhill? We start with a nudge test like before.  We have to measure again, because the old slopes were only true at location (0, 0). At the new location (12.53, 2.66), they will likely be different. The profile of the landscape likely changes at every position. 
 
 **New nudge test:**
-- Nudge a from 12.53 to 12.54: the loss goes from 299.06 to 298.80, a change of −0.26. Slope for a ≈ −0.26 ÷ 0.01 = −26.0.
-- Nudge b from 2.66 to 2.67: the loss goes from 299.06 to 298.86, a change of −0.20. Slope for b ≈ −0.20 ÷ 0.01 = −19.9.
+- Nudge **a** from 12.53 to 12.54: the loss goes from 299.06 to 298.80, a change of −0.26. Slope for **a** ≈ −0.26 ÷ 0.01 = −26.0.
+- Nudge **b** from 2.66 to 2.67: the loss goes from 299.06 to 298.86, a change of −0.20. Slope for **b** ≈ −0.20 ÷ 0.01 = −19.9.
 
 Both slopes are still negative, so both weights should still go up. But notice how much gentler the ground is than at the start (−26 instead of −626 for a). And **b**'s slope is now almost as large as **a**'s: raising the baseline would help the students who studied little, who have the biggest misses.
 
 The step size stays at 0.02. But the slopes are now much smaller, so the weights move much less: **a** moves by 0.52, not 12.53.
 
 **Update:**
-- a: 12.53 − 0.02 × (−26.0) = 12.53 + 0.52 = 13.05
-- b: 2.66 − 0.02 × (−19.9) = 2.66 + 0.40 = 3.06
+- **a**: 12.53 − 0.02 × (−26.0) = 12.53 + 0.52 = 13.05
+- **b**: 2.66 − 0.02 × (−19.9) = 2.66 + 0.40 = 3.06
 - New loss: 285.8, down from 299.1.
 
 This is a smaller improvement than step 1, because the ground is much flatter here.  The graph below shows the new line, with the previous one in grey. 

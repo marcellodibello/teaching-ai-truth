@@ -54,7 +54,7 @@ Could we do any better? Are there some other values for **a** and **b** that wou
 
 This is a visual comparison between our original guess and the best model. 
 
-![Two panels. Left: the line score = 4 × hours + 50 with red dashed misses to each student; loss 23.1. Right: the best line score = 5.99 × hours + 40.76 with small misses; loss 4.6](images/27_exA_misses.svg)
+![Two panels. Left: the line score = 4 × hours + 50 with red dashed misses to each student; loss 23.1. Right: the best line score = 5.99 × hours + 40.76 with small misses; loss 4.6](images/exA_01_misses.svg)
 
 In our example, the job of learning from data consists in fitting a line through the training data with the goal of finding the best line, i.e. the line that **minimizes the loss** compared to all possible lines. Learning consists in moving from our initial guess toward the best line, without anyone telling the machine where exactly that best line is. But how does a machine find the best line for us?  To see how, we first need the idea of a loss landscape. 
 
@@ -64,11 +64,11 @@ Every pair of weight values (a, b) in our model—recall, the line with equation
 
 Pictorially, the loss landscape looks something like this:
 
-![The loss landscape drawn in three dimensions as a curved valley: the start (0, 0) is high on one side, and the lowest loss is on the valley floor](images/39_exA_valley_3d.svg)
+![The loss landscape drawn in three dimensions as a curved valley: the start (0, 0) is high on one side, and the lowest loss is on the valley floor](images/exA_02_valley_3d.svg)
 
 The picture below shows the loss landscape from above:
 
-![A map of the loss over a and b, seen from above: rings of equal loss form a long narrow valley, with a star at the lowest point and a dot at the start (0, 0)](images/36_exA_map.svg)
+![A map of the loss over a and b, seen from above: rings of equal loss form a long narrow valley, with a star at the lowest point and a dot at the start (0, 0)](images/exA_03_map.svg)
 
 Think of a hiking map which, for each (a, b) location (the weight values), gives the altitude (the loss). Each ring connects points at the same altitude (equal loss), and the star marks the lowest point (a = 5.99, b = 40.76). Training means getting to the location with the star.
 
@@ -93,7 +93,7 @@ Keep in mind that the nudge test only describes the ground where we stand, in th
 
 The other thing to keep in mind is that the size of the nudge should be tiny. If we had raised **a** by 30 instead of 0.01, the loss would have gone *up*, from 4,590 to about 6,540, and we would have wrongly concluded that **a** should go down. A side view of the landscape shows why:
 
-![A side view of the loss as a changes and b stays at 0: a U-shaped valley. A tiny nudge from a = 0 goes downhill; a = 30 is past the valley and higher than the start](images/40_exA_side_view.svg)
+![A side view of the loss as a changes and b stays at 0: a U-shaped valley. A tiny nudge from a = 0 goes downhill; a = 30 is past the valley and higher than the start](images/exA_04_side_view.svg)
 
 You might be asking, why nudge the weights *upwards?* The nudge could go the other way around. Nudging **a** *down* by 0.01 makes the loss *rise* from 4,590.30 to 4,596.57, by 6.27. This is the mirror image of the upward nudge. For a tiny nudge, the ground is basically a straight ramp, so going one way down by some amount means going the other way up by the same amount. One nudge per weight is enough to tell us both how steep the ground is and which way is down. (Averaging an upward and a downward nudge gives a slightly more precise number, but the difference here is negligible.)
 
@@ -182,7 +182,7 @@ We are starting at a = 0, b = 0, loss 4,590.3, and the nudge test gave slopes of
 
 This is the new line plotted against the training data we have. 
 
-![The line after step 1 plotted against the ten students, with red dashed misses: far below the students who studied little, above those who studied most](images/37_exA_step1.svg)
+![The line after step 1 plotted against the ten students, with red dashed misses: far below the students who studied little, above those who studied most](images/exA_05_step1.svg)
 
 The loss is much lower than before, but can we do any better? We note that the line is far too steep: much too low for students who studied little, too high for those who studied a lot. So we can probably do better. 
 
@@ -197,7 +197,7 @@ In more detail, here are the new line's predictions and misses:
 
 This is where we are now in the loss landscape:
 
-![The map of the loss landscape with an arrow from the start (0, 0) to the position after step 1, most of the way across the map](images/41_exA_map_step1.svg)
+![The map of the loss landscape with an arrow from the start (0, 0) to the position after step 1, most of the way across the map](images/exA_06_map_step1.svg)
 
 ### Step 2, fully worked
 
@@ -218,11 +218,11 @@ The step size stays at 0.02. But the slopes are now much smaller, so the weights
 
 This is a smaller improvement than step 1, because the ground is much flatter here.  The graph below shows the new line, with the previous one in grey. 
 
-![The line after step 2 plotted against the ten students, with the line after step 1 in grey just below it](images/38_exA_step2.svg)
+![The line after step 2 plotted against the ten students, with the line after step 1 in grey just below it](images/exA_07_step2.svg)
 
 Note that the two lines almost overlap. Since **a** went up by a small bit, the line became a little steeper still. Raising **a** helps the many low-predicted students more than it hurts the two high-predicted ones.  On the map, we have barely moved. We have to zoom in to see it:
 
-![Left: the whole map, with steps 1 and 2 close together at the lower right. Right: a zoomed-in view with an arrow from step 1 to step 2](images/43_exA_map_step2.svg)
+![Left: the whole map, with steps 1 and 2 close together at the lower right. Right: a zoomed-in view with an arrow from step 1 to step 2](images/exA_08_map_step2.svg)
 
 ### And so on
 
@@ -243,7 +243,7 @@ From here on, every step is the same: measure the slopes, update the weights, ch
 
 Note that, given the numbers in the table above, **a** initially goes up and peaks at 13.05 at step 2. From step 3 onwards **a** starts to come down, while **b** keeps rising. The figure below shows the whole journey, on the map and as fitting lines on the data:
 
-![Left: a contour map of the loss over a and b, shaped like a long narrow valley, with the path of gradient descent from (0, 0) to the lowest point. Right: the lines after steps 1, 100 and 1,000 on the student data](images/28_exA_landscape.svg)
+![Left: a contour map of the loss over a and b, shaped like a long narrow valley, with the path of gradient descent from (0, 0) to the lowest point. Right: the lines after steps 1, 100 and 1,000 on the student data](images/exA_09_landscape.svg)
 
 Notice that step 1 jumps almost all the way across the map. After step 1, the next steps move along a flatter, narrow valley in the loss landscape. The right panel shows the same journey as a progress of fitting lines to the data. The new model with new weights after step 1 is a line that is still far too steep, but reasonably close to the data overall. Later on, the line becomes less steep (that is, **a** gets lower) but shifts upwards quite a bit (that is, weight **b** rises).
 
@@ -277,7 +277,7 @@ Via gradient descent, we found the best possible line whose predictions minimize
 
 First, recall that we used a step size of 0.02 in gradient descent. Why? What about smaller or larger ones?  The step size, also called the **learning rate**, matters a great deal.  Here is what would happen (vertical axis is the loss, while the horizontal axis is the number of steps):
 
-![Two charts of the loss for four step sizes, on a scale where each gridline is ten times the one below. Left, the first 30 steps: 0.045 climbs past a million while the others fall. Right, all 600 steps: 0.01 falls slowly, 0.02 steadily, 0.04 reaches the bottom first](images/45_exA_step_sizes.svg)
+![Two charts of the loss for four step sizes, on a scale where each gridline is ten times the one below. Left, the first 30 steps: 0.045 climbs past a million while the others fall. Right, all 600 steps: 0.01 falls slowly, 0.02 steadily, 0.04 reaches the bottom first](images/exA_10_step_sizes.svg)
 
 
 - **0.01:** it is a safe step size but leads to very slow training. After 600 steps, gradient descent has still not reached the bottom of the loss. 
@@ -367,7 +367,7 @@ The training loss goes down as we add more weights, but the test loss does not. 
 
 What went wrong? The figure shows our line on the left and the curve with 10 weights on the right. The circles are the students in the training data, and the diamonds are the new ones.
 
-![Left: the line fits both the training students and five new students (green diamonds) well. Right: a very flexible curve passes exactly through every training student but swings wildly, missing the new students badly](images/30_exA_overfit.svg)
+![Left: the line fits both the training students and five new students (green diamonds) well. Right: a very flexible curve passes exactly through every training student but swings wildly, missing the new students badly](images/exA_11_overfit.svg)
 
 The curve goes through every circle, but between circles it swings wildly. So it ends up missing most of the diamonds by a lot. 
 

@@ -81,11 +81,12 @@ What does it mean to align AI to human values? Can we teach AI to follow epistem
 	- Ch. 2  "Neural Networks and the Ascent of Machine Learning" (on multilayer neural networks and the backpropagation algorithm)
 
 *Tools to play around with*
-- [Backpropagation Step by Step](05_Technical_Foundations/interactive/backprop_step_by_step.html) 
-- [Gradient Descent Playground](05_Technical_Foundations/interactive/gradient_descent_playground.html) 
+- [Backpropagation Step by Step](handouts_and_notes/interactive/backprop_step_by_step.html) 
+- [Gradient Descent Playground](handouts_and_notes/interactive/gradient_descent_playground.html) 
 
 *Additional readings and materials*
 - Ji et al., [AI Alignment: A Contemporary Survey](https://arxiv.org/abs/2310.19852) (2025), focus on §1 Introduction, especially the RICE framework: Robustness, Interpretability, Controllability, Ethics
+-  [Example A: Predicting exam scores](handouts_and_notes/Example_A_Exam_Scores.md) (coruse notes)
 
 ## Wk 2 - Jan 19, 2027
 
@@ -96,16 +97,16 @@ Machines can learn from examples by adjusting their parameters (weights). After 
 - Mitchell, *Artificial Intelligence: A Guide for Thinking Humans* (2019)
 	- Ch. 4 "Who, What, When, Where, Why" (on convolutional neural networks)  
 	- Ch. 6 "A Closer Look at Machines That Learn" (on the limits of machines that learn, including unexpected cases and fooling neural networks)
-- [Key Ideas of Machine Learning](05_Technical_Foundations/Key_Ideas_of_Machine_Learning.md) (course guide)
+- [Example A: Predicting exam scores](handouts_and_notes/Example_A_Exam_Scores.md) (course guide)
 
 *Tools to play around with*
 - Google, [Teachable Machine](https://teachablemachine.withgoogle.com/): train a neural network in your browser to recognize your own images. Try to fool it.
-- [Backpropagation Step by Step](05_Technical_Foundations/interactive/backprop_step_by_step.html) 
-- [Gradient Descent Playground](05_Technical_Foundations/interactive/gradient_descent_playground.html) 
+- [Backpropagation Step by Step](handouts_and_notes/interactive/backprop_step_by_step.html) 
+- [Gradient Descent Playground](handouts_and_notes/interactive/gradient_descent_playground.html) 
 
 *Additional readings and materials*
 - Mitchell, *Artificial Intelligence* (2019), Ch. 5, "ConvNets and ImageNet" (on the deep learning breakthrough in image classification)
-- [Technical Foundations Guide](05_Technical_Foundations/Technical_Foundations_Guide.md), Sections 1–6
+- [Technical Foundations Guide](handouts_and_notes/Technical_Foundations_Guide.md), Sections 1–6
 
 *Exercise (due this week)*
 Train a small image classifier and then find ways to fool it. [Full instructions](assignments/week02-teachable-machine.html)

@@ -32,9 +32,11 @@ next week.
 import datetime
 import hashlib
 import html
+import os
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import quote, unquote
 
 import markdown
 
@@ -62,6 +64,80 @@ def loosen_lists(text):
 
 def md(text):
     return markdown.markdown(loosen_lists(text), extensions=["smarty", "tables", "sane_lists"])
+
+
+def guide_folders():
+    """Every folder here except assignments/ (and hidden or _ folders) holds course guides, whatever its name."""
+    return [d for d in sorted(HERE.iterdir())
+            if d.is_dir() and d.name != "assignments" and not d.name.startswith((".", "_"))]
+
+
+def find_file(name):
+    """Look for a file by its name alone, anywhere in the folders that are published."""
+    for d in guide_folders() + [HERE / "assignments"]:
+        for f in sorted(d.rglob(name)):
+            if not any(part.startswith((".", "_")) for part in f.relative_to(HERE).parts):
+                return f
+    return None
+
+
+def link_to_pages(page, folder=HERE):
+    """Make the links to our own files work on the web. `folder` is where the Markdown file is.
+
+    - guide.md becomes guide.html, its web page;
+    - if a file was moved, its folder renamed, or the link shortened (Obsidian does
+      this), the file is found by its name;
+    - a link to a file that is not here (for example, kept off GitHub) becomes plain text.
+    """
+    def locate(link):
+        path = Path(unquote(html.unescape(link)))
+        for p in (path, path.with_suffix(".md")) if path.suffix == ".html" else (path,):
+            if (folder / p).is_file():
+                return folder / p
+        for name in (path.name, path.stem + ".md") if path.suffix == ".html" else (path.name,):
+            if name and (f := find_file(name)):
+                return f
+        return None
+
+    def fix(m):
+        before, link, rest, after = m.group("before", "link", "rest", "after")
+        f = locate(link)
+        if f is None:
+            print(f"  not here: {link}" + (" (link shown as plain text)" if after is not None else ""))
+            return after if after is not None else m.group(0)
+        if f.suffix == ".md":
+            f = f.with_suffix(".html")
+        new = quote(Path(os.path.relpath(f, folder)).as_posix())
+        return f'{before}{new}{rest}"' + (f">{after}</a>" if after is not None else "")
+
+    local = r'(?!https?:|mailto:|data:|#|//)(?P<link>[^"#?]+)(?P<rest>[^"]*)"'
+    page = re.sub(r'(?P<before><a href=")' + local + r">(?P<after>.*?)</a>", fix, page, flags=re.S)
+    return re.sub(r'(?P<before><img [^>]*?src=")' + local + r"(?P<after>(?!))?", fix, page)
+
+
+def md_guide(text, folder):
+    """Markdown for the course guides: like md(), plus formulas ($...$, $$...$$) and code blocks.
+
+    Formulas and code are set aside first, so that Markdown leaves them alone.
+    """
+    kept = []
+
+    def keep(block):
+        kept.append(block)
+        return f"KEPT{len(kept) - 1}KEPT"
+
+    def code(m):
+        quote = m.group(1)   # "> " when the code is inside a quoted box
+        lines = [re.sub(r"^> ?", "", ln) if quote else ln for ln in m.group(2).splitlines()]
+        return quote + keep("<pre><code>" + html.escape("\n".join(lines)) + "</code></pre>")
+
+    text = re.sub(r"^((?:> )?)```\w*\n(.*?)^(?:> )?```[ \t]*$", code, text, flags=re.S | re.M)
+    text = re.sub(r"\$\$(.+?)\$\$", lambda m: keep("\\[" + html.escape(m.group(1)) + "\\]"), text)
+    text = re.sub(r"\$([^$\n]+?)\$", lambda m: keep("\\(" + html.escape(m.group(1)) + "\\)"), text)
+    page = md(text)
+    page = re.sub(r"<p>KEPT(\d+)KEPT</p>", lambda m: kept[int(m.group(1))], page)
+    page = re.sub(r"KEPT(\d+)KEPT", lambda m: kept[int(m.group(1))], page)
+    return link_to_pages(page, folder)
 
 
 def slug(text, used):
@@ -364,10 +440,11 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    (OUT / "index.html").write_text(page, encoding="utf-8")
+    (OUT / "index.html").write_text(link_to_pages(page), encoding="utf-8")
     shutil.copy(HERE / "style.css", OUT / "style.css")
     (OUT / ".nojekyll").write_text("")
     build_extra_pages(settings, brand, version)
+    build_guides(brand, version)
     print(f"Built {OUT / 'index.html'}: {len(nav)} sections")
 
 
@@ -438,6 +515,33 @@ def build_extra_pages(settings, brand, version):
         page = EXTRA_PAGE.format(title=html.escape(title), version=version, emblem=logo,
                                  brand=html.escape(brand), back=back, body=md(text))
         (dest / (f.stem + ".html")).write_text(page, encoding="utf-8")
+
+
+MATH = """<script>MathJax = {tex: {inlineMath: [["\\\\(", "\\\\)"]], displayMath: [["\\\\[", "\\\\]"]]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+"""
+
+
+def build_guides(brand, version):
+    """Publish the course guides: each Markdown file becomes a page; figures and interactive pages are copied."""
+    emblem = HERE / "emblem.svg"
+    logo = emblem.read_text(encoding="utf-8") if emblem.exists() else ""
+    for src in guide_folders():
+        dest = OUT / src.name
+        shutil.copytree(src, dest, ignore=shutil.ignore_patterns("*.md", ".*", "_*"))
+        for f in sorted(src.glob("*.md")):
+            text = f.read_text(encoding="utf-8")
+            title = f.stem.replace("_", " ")
+            h = re.search(r"^# (.+)$", text, flags=re.M)
+            if h:
+                title = h.group(1).strip()
+                text = text[:h.start()] + text[h.end():]
+            body = f'<div class="guide">{md_guide(text, src)}</div>'
+            page = EXTRA_PAGE.format(title=html.escape(title), version=version, emblem=logo,
+                                     brand=html.escape(brand), back="../index.html", body=body)
+            if "\\(" in body or "\\[" in body:
+                page = page.replace("</head>", MATH + "</head>")
+            (dest / (f.stem + ".html")).write_text(page, encoding="utf-8")
 
 
 if __name__ == "__main__":

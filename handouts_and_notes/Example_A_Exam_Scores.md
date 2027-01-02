@@ -4,38 +4,38 @@ How can a machine learn from data? We will see how in the simple case of predict
 
 ## A1. The problem and the data
 
-A teacher wants to predict a student's exam score from how many hours they studied. Last year's class gives us data about ten students.  
+A teacher wants to predict a student's exam score from how many hours they studied. A sensible approach is to look at past data about the relationship between exams scores and hours of study. Suppose the teacher has access to data from last year's about ten students:  
 
 | Student | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Hours studied | 1 | 2 | 2.5 | 3 | 4 | 4.5 | 5 | 6 | 7 | 8 |
 | Exam score | 48 | 52 | 57 | 55 | 66 | 70 | 68 | 79 | 80 | 90 |
 
-More hours of study correlate with higher scores, but not perfectly: student 4 studied more than student 3 and scored lower. Real data is always noisy like this.
+A cursory look suggest a pattern: more hours of study correlate with higher scores. But the pattern is not perfect: student 4 studied more than student 3, but scored lower. Real data is always noisy like this. 
 
-These ten students are the **training data**: the examples the machine learns from. The **input** is hours studied; the **target** is the actual score.
+These ten students are the **training data**: the examples the machine learns from. The **input** is hours studied; the **target** is the actual score. Based on the training data, what is exactly the relationship between input (hours studied) and target (exam score)?  Once we discover the relationship, can we make an accurate prediction of the target from the input? 
 
 ## A2. The model and its weights
 
 Suppose we guess that the relationship between input (hours of study) and target (exam score) should be modeled with a straight line, defined mathematically as follows:
 
-> predicted exam score = a × hours of study + b
+> predicted exam score = **a** × hours of study + **b**
 
 This is our **model class**. This isn't a specific model yet, merely the skeleton of a model. To get a fully specified **model**, both **a** and **b** should be assigned specific values, where:
 - **a** is how many extra points each hour of study is worth (the steepness of the line).
 - **b** is the baseline score with no study at all (where the line starts).
 
-These two numbers are the model's **weights** (or **parameters**). (Textbooks often call **b** the *bias*.) Every choice of **a** and **b** gives a different line—that is, a different model—and so different predictions. 
+These two numbers are the model's **weights** (or **parameters**). Textbooks often call **b** the *bias*. Every choice of **a** and **b** gives a different line—that is, a different model—and so different predictions. 
 
 In machine learning, **learning** simply means finding good values for the model's weights (or parameters), in this case **a** and **b**. Different weights will give different lines.  But how do we decide which values are *good*? Nobody tells the machine the answer. The machine has to search for it by learning from the data. To search for good weights (or parameters), we need a measure that tells us how far away the predictions made by a certain model—a line with certain values for the weights **a** and **b**—are relative to the training data. That measure is the **loss**.
 
 ## A3. The loss 
 
-Suppose we take a guess and set the two weights **a** and **b** as follows: a = 4 and b = 50. Our line (the specific model) would then be the following:
+Suppose we take a guess and set the two weights **a** and **b** as follows: **a** = 4 and **b** = 50. Our line (the specific model) would then be the following:
 
 > predicted exam score = 4 × hours of study + 50
 
-How good or bad are the predicted scores by this model relative to the training data? For each student, we can compare its predictions with the real, historic score in the training data. The difference (predicted score *minus* recorded score) is the **miss**. (Statistics textbooks usually subtract the other way around, recorded *minus* predicted, and call the result the *residual*. The loss is the same either way.)
+How good or bad are the predicted scores by this model relative to the training data? For each student, we can compare its predictions with the recorded score in the training data. The difference (predicted score *minus* recorded score) is the **miss**. (Statistics textbooks usually subtract the other way around, recorded *minus* predicted, and call the result the *residual*. The loss is the same either way.)
 
 | Student                    | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10  |
 | -------------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -46,11 +46,11 @@ How good or bad are the predicted scores by this model relative to the training 
 
 The **loss** is the average of the squared misses: 
 
-(36 + 36 + 9 + 49 + 0 + 4 + 4 + 25 + 4 + 64) ÷ 10 = **23.1**. 
+(36 + 36 + 9 + 49 + 0 + 4 + 4 + 25 + 4 + 64) ÷ 10 = 23.1. 
 
 We could have measured the loss in other ways, but this particular way of measuring it is called **mean squared error**. Why do we square the misses? Two reasons: first, so that positive and negative misses don't cancel out (−5 is as bad as +5); and second, so that big misses count much more than small ones (a miss of 8 costs 64; a miss of 2 costs only 4).
 
-Could we do any better? Are there some other values for **a** and **b** that would give a smaller loss? As it turns out, the answer is yes. We know that the best possible model—the optimal line we are looking for—for the training data we have should assign **a = 5.99, b = 40.76**, with a loss of **4.6** (a typical miss of about 2 points). We'll see how we can know that in A9 below. 
+Could we do any better? Are there some other values for **a** and **b** that would give a smaller loss? As it turns out, the answer is yes. We know that the best possible model—the optimal line we are looking for—for the training data we have should assign **a** = 5.99, **b** = 40.76, with a loss of **4.6** (a typical miss of about 2 points). We'll see how we can know that in A9 below. 
 
 This is a visual comparison between our original guess and the best model. 
 
@@ -60,7 +60,7 @@ In our example, the job of learning from data consists in fitting a line through
 
 ## A4. The loss landscape
 
-Every pair of weight values (a, b) in our model—recall, the line with equation *predicted exam score = a × hours of study + b*—is associated with a loss relative to some training data.  We can picture that relationship between certain weight values and the loss as a **landscape**: **a** runs east–west, **b** runs north–south, and the height of the ground is the loss. The goal is to find the location where we are at the lowest altitude (i.e. where the loss is smallest). 
+Every pair of weight values (a, b) in our model—recall, the line with equation *predicted exam score = **a** × hours of study + **b***—is associated with a loss relative to some training data.  We can picture that relationship between certain weight values and the loss as a **landscape**: the possible values of **a** run east–west, while the possible values of **b** run north–south, and the height of the ground is the loss. The goal is to find the location that corresponds to the lowest altitude (i.e. where the loss is smallest). 
 
 Pictorially, the loss landscape looks something like this:
 
@@ -70,7 +70,7 @@ The picture below shows the loss landscape from above:
 
 ![A map of the loss over a and b, seen from above: rings of equal loss form a long narrow valley, with a star at the lowest point and a dot at the start (0, 0)](images/exA_03_map.svg)
 
-Think of a hiking map which, for each (a, b) location (the weight values), gives the altitude (the loss). Each ring connects points at the same altitude (equal loss), and the star marks the lowest point (a = 5.99, b = 40.76). Training means getting to the location with the star.
+Think of a hiking map which, for each (a, b) location (the weight values), gives the altitude (the loss). Each ring connects points at the same altitude (equal loss), and the star marks the lowest point (**a** = 5.99, **b** = 40.76). Training means getting to the location with the star.
 
 There is a catch: *what if we can't have the whole map?* Calculating the loss at even one location means checking the line against every student. That is still doable in our simple example with only two weights and ten data points. But, in mora realistic examples with billions of weights (or parameters), the landscape has billions of directions, and drawing the full hiking map would be out of the question. We need a way to find low ground without having a full map. But how? It is like hiking looking for the way downhill, but in the fog. This is the challenge of machine learning. 
 
@@ -143,19 +143,19 @@ For a machine to do this, the method must be an **algorithm**: a series of well-
 
 1. *Start* somewhere: set the weights to zero, or to random values.
 2. *Measure* the slope of each weight at the current location, e.g. using the nudge test (or other methods such as backpropagation in more complicated models with more weights).
-3. *Update* each weight, using its slope and a weight update formula (described below).
+3. *Update* each weight, using its slope (specifically, using the weight update formula below).
 4. *Check* the loss of the model with the new weights.
 5. *Repeat* from 2, starting from the new location, until the loss has stopped falling.
 
 Each round of measuring, updating and checking the loss is one **step** of gradient descent.
 
-More complex models with many more weights are trained with the same loop: measure the slopes, move the weights, check the loss, repeat. What changes is how the slopes are measured (item 2 above). Nudging billions of weights one by one would take far too long. So, instead of the nudge test, real systems calculate the slopes for all the weights at once, with a procedure called backpropagation (see [Example B](Example_B_Spam_Filter.md)). Once backpropagation finds the slopes, gradient descent as described above uses them to change the weights.
+More complex models with many more weights are trained with gradient descent: measure the slopes, move the weights, check the loss, repeat. What changes is how the slopes are measured (item 2 above). Nudging billions of weights one by one would take far too long. So, instead of the nudge test, the slopes for all the weights are calculated at once, with a procedure called *backpropagation* (see [Example B](Example_B_Spam_Filter.md)). Once backpropagation finds the slopes, gradient descent as described above uses them to change the weights.
 
-Does gradient descent always lead to the lowest possible loss? That depends on the shape of the loss landscape. In our example, gradient descent does lead to the lowest possible loss because the loss landscape is a single valley with one lowest point. (Another proviso is that the step size, or learning rate—explained below—should not be too large.) On the other hand, since the loss landscapes of current AI models can be complicated, with many hills and valleys, there is no guarantee that the lowest point will be found. Still, this is not usually a problem. In practice, a point that is low enough usually gives a model that works well. 
+Does gradient descent always lead to the lowest possible loss? That depends on the shape of the loss landscape. In our example, gradient descent does lead to the lowest possible loss because the loss landscape is a single valley with one lowest point. (Another proviso is that the step size, or learning rate—explained below—should not be too large.) On the other hand, since the loss landscapes of current AI models can be complicated, with many hills and valleys, there is no guarantee that the lowest point will be found. Still, this is typically not a problem. In practice, an assignment of weights that correspond to a low enough loss usually gives a model that works well. 
 
 ## A8. The weight update formula
 
-Let's now state the **weight update formula**. To get the new weight, multiply the slope by a small fixed number, called the step size, and subtract the result from the old weight:
+The key for gradient descent to work is how we get the new weights. This is the job of the **weight update formula**. The new weight is obtained by multiply the slope (at a given point or location) by a small fixed number, called the step size, and then subtracting the result from the old weight:
 
 > new weight = old weight − step size × slope
 
@@ -245,7 +245,7 @@ Note that, given the numbers in the table above, **a** initially goes up and pea
 
 ![Left: a contour map of the loss over a and b, shaped like a long narrow valley, with the path of gradient descent from (0, 0) to the lowest point. Right: the lines after steps 1, 100 and 1,000 on the student data](images/exA_09_landscape.svg)
 
-Notice that step 1 jumps almost all the way across the map. After step 1, the next steps move along a flatter, narrow valley in the loss landscape. The right panel shows the same journey as a progress of fitting lines to the data. The new model with new weights after step 1 is a line that is still far too steep, but reasonably close to the data overall. Later on, the line becomes less steep (that is, **a** gets lower) but shifts upwards quite a bit (that is, weight **b** rises).
+Notice that step 1 lower the loss significantly. It jumps almost all the way across the map. After step 1, the next steps move along a flatter, narrow valley in the loss landscape. The right panel shows the same journey as a process of fitting lines to the data. The new model with new weights after step 1 is a line that is still far too steep, but reasonably close to the data overall. Later on, the line becomes less steep (that is, **a** gets lower) but shifts upwards quite a bit (that is, weight **b** rises).
 
 So, as noted before, gradient descent is like walking downhill in fog: feel the slope under your feet, take a step, and feel again. It never needs to see the whole landscape.
 
@@ -268,7 +268,7 @@ So, as noted before, gradient descent is like walking downhill in fog: feel the 
 >
 > This is the same assignment of weights we got from gradient descent, with no steps at all. It is guaranteed to be the lowest point because this landscape is a single valley with one bottom. The method is called **least squares**, and goes back to the mathematicians Legendre and Gauss, around 1800.
 >
-> The catch is that this method works only for simple models. It works here because the two equations are simple enough to solve. In [Example B](Example_B_Spam_Filter.md), a single neuron with three weights is already enough to break this method. We can write the equations down, but no formula solves them. Even more, a neural network used in current AI models gives rise to billions of such equations with billions of parameters, all tangled together. Gradient descent doesn't need to solve them. It only needs the slopes at the current location, one step at a time. Since gradient descent is the more general method, we have applied it to our simple example as well.
+> The catch is that this method works only for simple models. It works here because the two equations are simple enough to solve. In [Example B](Example_B_Spam_Filter.md), a single neuron with three weights is already enough to break this method. We can write the equations down, but no formula solves them. Even more, a neural network used in current AI models gives rise to billions of such equations with billions of weights, all tangled together. Gradient descent doesn't need to solve them. It only needs the slopes at the current location, one step at a time. Since gradient descent is the more general method, we have applied it to our simple example as well.
 
 
 ## A10. How big should each step be?
